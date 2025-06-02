@@ -1,0 +1,69 @@
+.category-form-page {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+  h2 {
+    font-size: 1.8em;
+    margin: 0;
+    font-weight: 500;
+  }
+//   button[mat-icon-button] {
+//     // Styling for back button if needed
+//   }
+}
+
+.loading-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  min-height: 200px;
+  p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+}
+
+mat-card-subtitle {
+  margin-bottom: 1rem;
+  font-size: 1.05em;
+  strong {
+    font-weight: 600;
+  }
+}
+
+mat-form-field, .is-active-checkbox {
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.is-active-checkbox + .mat-caption {
+    display: block;
+    margin-top: -0.75rem; // Adjust to align nicely below checkbox
+    margin-bottom: 1.25rem;
+    color: #666;
+}
+
+
+.form-actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+button mat-progress-spinner { // For spinner inside button
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+}

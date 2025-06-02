@@ -1,0 +1,183 @@
+<div class="register-container">
+  <mat-card>
+    <mat-card-title>Manufacturer Registration</mat-card-title>
+    <mat-card-content>
+      <div *ngIf="isLoading" class="loading-shade">
+        <!-- ... loading indicator ... -->
+      </div>
+
+      <!-- No overall form tag here, submission is handled programmatically -->
+      <mat-stepper orientation="vertical" [linear]="true" #stepper>
+
+        <!-- Step 1: User Account Details -->
+        <!-- Step 1: User Account Details -->
+        <mat-step [stepControl]="accountDetailsForm" label="Your Account Details">
+          <form [formGroup]="accountDetailsForm"> <!-- Form group for this step -->
+            <ng-template matStepLabel>Account Information</ng-template>
+
+            <mat-form-field appearance="outline">
+              <mat-label>First Name</mat-label>
+              <input matInput formControlName="firstName" required>
+              <mat-error *ngIf="adf['firstName'].touched && adf['firstName'].errors?.['required']">First name is
+                required.</mat-error>
+            </mat-form-field>
+
+            <!-- ADD THESE FIELDS BACK -->
+            <mat-form-field appearance="outline">
+              <mat-label>Last Name</mat-label>
+              <input matInput formControlName="lastName" required>
+              <mat-error *ngIf="adf['lastName'].touched && adf['lastName'].errors?.['required']">Last name is
+                required.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Username</mat-label>
+              <input matInput formControlName="username" required minlength="3">
+              <mat-error *ngIf="adf['username'].touched && adf['username'].errors?.['required']">Username is
+                required.</mat-error>
+              <mat-error *ngIf="adf['username'].touched && adf['username'].errors?.['minlength']">Username must be at
+                least 3 characters.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email" required email>
+              <mat-error *ngIf="adf['email'].touched && adf['email'].errors?.['required']">Email is
+                required.</mat-error>
+              <mat-error *ngIf="adf['email'].touched && adf['email'].errors?.['email']">Please enter a valid email
+                address.</mat-error>
+            </mat-form-field>
+            <!-- END OF ADDED FIELDS -->
+
+            <mat-form-field appearance="outline">
+              <mat-label>Password</mat-label>
+              <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" required
+                minlength="6">
+              <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button"
+                [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePassword">
+                <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+              <mat-error *ngIf="adf['password'].touched && adf['password'].errors?.['required']">Password is
+                required.</mat-error>
+              <mat-error *ngIf="adf['password'].touched && adf['password'].errors?.['minlength']">Password must be at
+                least 6 characters.</mat-error>
+            </mat-form-field>
+
+            <div>
+              <button mat-button matStepperNext type="button">Next: Company Details</button>
+            </div>
+          </form>
+        </mat-step>
+
+        <!-- Step 2: Company Details -->
+        <mat-step [stepControl]="companyDetailsForm" label="Your Company Information">
+          <form [formGroup]="companyDetailsForm"> <!-- Form group for this step -->
+            <ng-template matStepLabel>Company Information</ng-template>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Company Name</mat-label>
+              <input matInput formControlName="companyName" required>
+              <mat-error *ngIf="cdf['companyName'].touched && cdf['companyName'].errors?.['required']">Company name is
+                required.</mat-error>
+            </mat-form-field>
+
+            <!-- Company Address - Now with individual fields -->
+            <div formGroupName="companyAddress" class="address-fields-grid">
+              <h4>Company Address</h4>
+              <mat-form-field appearance="outline">
+                <mat-label>Street Address</mat-label>
+                <input matInput formControlName="street">
+                <!-- Add validators if needed, e.g., Validators.required -->
+                <!-- <mat-error *ngIf="cadf['street'].touched && cadf['street'].errors?.['required']">Street is required.</mat-error> -->
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>City</mat-label>
+                <input matInput formControlName="city">
+                <!-- <mat-error *ngIf="cadf['city'].touched && cadf['city'].errors?.['required']">City is required.</mat-error> -->
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>State / Province / Region</mat-label>
+                <input matInput formControlName="state">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Postal / Zip Code</mat-label>
+                <input matInput formControlName="postalCode">
+                <!-- <mat-error *ngIf="cadf['postalCode'].touched && cadf['postalCode'].errors?.['required']">Postal code is required.</mat-error> -->
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Country</mat-label>
+                <input matInput formControlName="country">
+                <!-- <mat-error *ngIf="cadf['country'].touched && cadf['country'].errors?.['required']">Country is required.</mat-error> -->
+              </mat-form-field>
+            </div>
+            <!-- End Company Address -->
+
+            <mat-form-field appearance="outline">
+              <mat-label>Company Contact Email</mat-label>
+              <input matInput type="email" formControlName="companyEmail">
+              <mat-error *ngIf="cdf['companyEmail'].touched && cdf['companyEmail'].errors?.['email']">Please enter a
+                valid email address.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Company Phone</mat-label>
+              <input matInput type="tel" formControlName="companyPhone">
+              <!-- Add pattern validator for phone if desired -->
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Company Website</mat-label>
+              <input matInput type="url" formControlName="website" placeholder="https://example.com">
+              <!-- Add pattern validator for URL if desired -->
+            </mat-form-field>
+
+            <div>
+              <button mat-button matStepperPrevious type="button">Back</button>
+              <button mat-button matStepperNext type="button">Next: Documents</button>
+            </div>
+          </form>
+        </mat-step>
+
+        <!-- Step 3: Document Upload -->
+        <mat-step [stepControl]="documentUploadForm" label="Verification Documents">
+          <form [formGroup]="documentUploadForm"> <!-- Form group for this step -->
+            <ng-template matStepLabel>Verification Documents</ng-template>
+            <p class="mat-body-1">Please upload a verification document...</p>
+            <input type="hidden" formControlName="documentType">
+
+            <div>
+              <button type="button" mat-stroked-button (click)="fileInput.click()">
+                <mat-icon>attach_file</mat-icon>
+                Choose Document
+              </button>
+              <input hidden (change)="onFileSelected($event)" #fileInput type="file" accept=".pdf,.doc,.docx,.jpg,.png">
+              <span *ngIf="selectedFileName" class="file-name">{{ selectedFileName }}</span>
+              <!-- Updated error check to refer to the documentUploadForm's control -->
+              <mat-error
+                *ngIf="duf['documentFile'].touched && duf['documentFile'].errors?.['required'] && !selectedFile">
+                A verification document is required.
+              </mat-error>
+            </div>
+            <p class="mat-caption">Accepted formats: PDF, DOC, DOCX, JPG, PNG.</p>
+
+            <div style="margin-top: 20px;">
+              <button mat-button matStepperPrevious type="button">Back</button>
+              <!-- The main submit button calls onSubmit() which now handles all form groups -->
+              <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isLoading">
+                <span *ngIf="!isLoading">Register Account</span>
+                <span *ngIf="isLoading">Processing...</span>
+              </button>
+            </div>
+          </form>
+        </mat-step>
+      </mat-stepper>
+    </mat-card-content>
+    <mat-card-actions> <!-- Centering handled by SCSS -->
+      <p>Already have an account? <a routerLink="/auth/login">Login here</a></p>
+    </mat-card-actions>
+  </mat-card>
+</div>

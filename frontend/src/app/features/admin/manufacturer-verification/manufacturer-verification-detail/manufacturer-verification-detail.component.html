@@ -1,0 +1,151 @@
+<div class="detail-container" *ngIf="!isLoading && manufacturer; else loadingOrError">
+  <button mat-stroked-button (click)="goBack()" class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+    Back to List
+  </button>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-icon mat-card-avatar>store</mat-icon>
+      <mat-card-title>{{ manufacturer.companyName }}</mat-card-title>
+      <mat-card-subtitle>
+        Status: <span [ngClass]="'status-' + manufacturer.verificationStatus">{{ manufacturer.verificationStatus | titlecase }}</span>
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- User Account Info -->
+      <section class="info-section" *ngIf="manufacturer.userAccount as user">
+        <h3>User Account Details</h3>
+        <mat-list dense>
+          <mat-list-item>
+            <mat-icon matListItemIcon>badge</mat-icon>
+            <span matListItemTitle>Name:</span>
+            <span matListItemLine>{{ user.firstName }} {{ user.lastName }}</span>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon>account_circle</mat-icon>
+            <span matListItemTitle>Username:</span>
+            <span matListItemLine>{{ user.username }}</span>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon>email</mat-icon>
+            <span matListItemTitle>Email:</span>
+            <span matListItemLine>{{ user.email }}</span>
+          </mat-list-item>
+           <mat-list-item>
+            <mat-icon matListItemIcon>toggle_on</mat-icon>
+            <span matListItemTitle>Account Active:</span>
+            <span matListItemLine>{{ user.isActive ? 'Yes' : 'No' }}</span>
+          </mat-list-item>
+        </mat-list>
+      </section>
+      <mat-divider></mat-divider>
+
+      <!-- Company Info -->
+      <section class="info-section">
+        <h3>Company Information</h3>
+        <mat-list dense>
+          <mat-list-item *ngIf="manufacturer.companyEmail">
+            <mat-icon matListItemIcon>alternate_email</mat-icon>
+            <span matListItemTitle>Company Email:</span>
+            <span matListItemLine>{{ manufacturer.companyEmail }}</span>
+          </mat-list-item>
+          <mat-list-item *ngIf="manufacturer.companyPhone">
+            <mat-icon matListItemIcon>phone</mat-icon>
+            <span matListItemTitle>Company Phone:</span>
+            <span matListItemLine>{{ manufacturer.companyPhone }}</span>
+          </mat-list-item>
+          <mat-list-item *ngIf="manufacturer.website">
+            <mat-icon matListItemIcon>language</mat-icon>
+            <span matListItemTitle>Website:</span>
+            <span matListItemLine><a [href]="manufacturer.website" target="_blank">{{ manufacturer.website }}</a></span>
+          </mat-list-item>
+          <mat-list-item *ngIf="manufacturer.companyAddress as address">
+            <mat-icon matListItemIcon>location_city</mat-icon>
+            <span matListItemTitle>Address:</span>
+            <span matListItemLine>
+                {{ address.street }}<span *ngIf="address.street && (address.city || address.state)">, </span>
+                {{ address.city }}<span *ngIf="address.city && address.state">, </span>
+                {{ address.state }} {{ address.postalCode }}
+                <span *ngIf="address.country"> ({{ address.country }})</span>
+            </span>
+          </mat-list-item>
+        </mat-list>
+      </section>
+      <mat-divider></mat-divider>
+
+      <!-- Documents -->
+      <section class="info-section">
+        <h3>Submitted Documents</h3>
+        <div *ngIf="manufacturer.documents && manufacturer.documents.length > 0; else noDocuments">
+          <mat-list dense>
+            <mat-list-item *ngFor="let doc of manufacturer.documents">
+              <mat-icon matListItemIcon>description</mat-icon>
+              <span matListItemTitle>{{ doc.documentType || 'Verification Document' }}</span>
+              <span matListItemLine>
+                <a [href]="getFullDocumentUrl(doc.filePath)" target="_blank" rel="noopener noreferrer">
+                  {{ doc.fileName }}
+                </a>
+                (Uploaded: {{ doc.uploadedAt | date:'medium' }})
+              </span>
+            </mat-list-item>
+          </mat-list>
+        </div>
+        <ng-template #noDocuments>
+          <p>No documents submitted.</p>
+        </ng-template>
+      </section>
+      <mat-divider></mat-divider>
+
+      <!-- Admin Verification Action -->
+      <section class="action-section">
+        <h3>Verification Action</h3>
+        <form [formGroup]="verificationForm" (ngSubmit)="submitVerification()">
+          <mat-form-field appearance="outline">
+            <mat-label>New Verification Status</mat-label>
+            <mat-select formControlName="verificationStatus" required>
+              <mat-option *ngFor="let status of verificationStatuses" [value]="status.value">
+                {{ status.viewValue }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="verificationForm.get('verificationStatus')?.hasError('required')">
+              Status is required.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Admin Remarks (Required)</mat-label>
+            <textarea matInput formControlName="adminRemarks" rows="4" required placeholder="Explain reason for status change..."></textarea>
+            <mat-error *ngIf="verificationForm.get('adminRemarks')?.hasError('required')">
+              Remarks are required for status change.
+            </mat-error>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" type="submit" [disabled]="verificationForm.invalid || isSubmitting">
+            <span *ngIf="!isSubmitting">Submit Action</span>
+            <span *ngIf="isSubmitting">Submitting... <mat-spinner diameter="20" style="display: inline-block; margin-left: 8px;"></mat-spinner></span>
+          </button>
+        </form>
+         <div *ngIf="manufacturer.adminRemarks && verificationForm.get('verificationStatus')?.value === ''" class="current-remarks">
+            <h4>Current Admin Remarks:</h4>
+            <p>{{ manufacturer.adminRemarks }}</p>
+        </div>
+      </section>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<ng-template #loadingOrError>
+  <div class="loading-container" *ngIf="isLoading; else errorLoading">
+    <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+    <p>Loading manufacturer details...</p>
+  </div>
+  <ng-template #errorLoading>
+    <div class="error-container">
+      <mat-icon color="warn">error_outline</mat-icon>
+      <p>Could not load manufacturer details. Please try again or go back to the list.</p>
+      <button mat-stroked-button (click)="goBack()">Back to List</button>
+    </div>
+  </ng-template>
+</ng-template>

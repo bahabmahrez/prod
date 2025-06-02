@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      ProductWise Chatbot
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" #chatContent>
+  <ion-list class="chat-container">
+    <div *ngFor="let msg of messages" class="message-wrapper">
+      <div class="chat-bubble" [ngClass]="{'user-message': msg.sender === 'user', 'bot-message': msg.sender === 'bot'}">
+        <p>{{ msg.text }}</p>
+        <span class="timestamp">{{ msg.timestamp | date:'shortTime' }}</span>
+      </div>
+    </div>
+  </ion-list>
+</ion-content>
+
+<ion-footer class="chat-footer">
+  <ion-toolbar>
+    <ion-item lines="none" class="input-item">
+      <ion-input
+        type="text"
+        placeholder="Ask something about products..."
+        [(ngModel)]="newMessage"
+        (keyup.enter)="sendMessage()"
+        [disabled]="isSending"
+        class="chat-input"
+      ></ion-input>
+      <ion-button class="send-button" (click)="sendMessage()" slot="end" fill="clear" [disabled]="!newMessage || isSending">
+        <ion-icon slot="icon-only" [name]="isSending ? 'hourglass-outline' : 'send-outline'" color="primary"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-toolbar>
+</ion-footer>

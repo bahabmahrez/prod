@@ -1,0 +1,52 @@
+.list-container {
+  padding: 20px;
+  h2 {
+    margin-bottom: 20px;
+    font-size: 1.8em;
+  }
+}
+
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start; // Align items to the start if they have different heights
+
+  .filter-keyword {
+    flex: 2 1 300px; // Grow, shrink, basis
+  }
+  .filter-status {
+    flex: 1 1 200px;
+  }
+}
+
+.loading-spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+}
+
+.table-container {
+  overflow-x: auto; // For smaller screens if table is too wide
+}
+
+table {
+  width: 100%;
+}
+
+.mat-column-actions { // For actions column specifically
+  width: 100px; // Give actions a fixed width
+  text-align: right;
+}
+
+// Status-specific styling
+.status-pending { color: orange; font-weight: 500; }
+.status-approved { color: green; font-weight: 500; }
+.status-rejected { color: red; font-weight: 500; }
+.status-resubmit_required { color: #FFC107; font-weight: 500; } // Amber color
+
+.mat-mdc-header-row { // Or .mat-header-row if not MDC based
+  background-color: #f5f5f5;
+}

@@ -1,0 +1,49 @@
+<div class="login-container">
+  <mat-card>
+    <mat-card-title>Login to ProductWise</mat-card-title>
+    <mat-card-content>
+      <div *ngIf="isLoading" class="loading-shade">
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        <p>Logging in...</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div *ngIf="generalMessage" class="general-message">
+          {{ generalMessage }}
+        </div>
+        <div *ngIf="loginError" class="error-message">
+          {{ loginError }}
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email or Username</mat-label>
+          <input matInput formControlName="emailOrUsername" required>
+          <mat-error *ngIf="lf['emailOrUsername'].touched && lf['emailOrUsername'].errors?.['required']">
+            Email or Username is required.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" required>
+          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePassword">
+            <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="lf['password'].touched && lf['password'].errors?.['required']">
+            Password is required.
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid || isLoading" class="login-button">
+          <span *ngIf="!isLoading">Login</span>
+          <span *ngIf="isLoading">Processing...</span>
+        </button>
+      </form>
+    </mat-card-content>
+    <mat-card-actions>
+      <p>Don't have a manufacturer account? <a routerLink="/auth/register">Register here</a></p>
+      <!-- Add Forgot Password link later -->
+      <!-- <p><a routerLink="/auth/forgot-password">Forgot Password?</a></p> -->
+    </mat-card-actions>
+  </mat-card>
+</div>

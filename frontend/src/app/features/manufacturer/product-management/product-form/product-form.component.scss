@@ -1,0 +1,81 @@
+.form-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+mat-card-title {
+  margin-bottom: 0.5rem;
+}
+mat-card-subtitle {
+  margin-bottom: 1.5rem;
+}
+
+.form-section {
+  margin-bottom: 2rem;
+  h3 {
+    font-size: 1.3em;
+    color: #3f51b5; // Material primary
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+}
+
+mat-form-field, .is-active-checkbox {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.price-fields {
+  display: flex;
+  gap: 1rem;
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.form-array-item {
+  display: flex;
+  align-items: flex-start; // Align items to the top for multi-line fields
+  gap: 16px;
+  padding: 12px;
+  border: 1px dashed #ccc;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  position: relative;
+
+  mat-form-field {
+    flex-grow: 1; // Allow form fields to take up space
+    margin-bottom: 0; // Reduce bottom margin inside array item
+  }
+
+  // Position remove button absolutely for better control if needed, or keep in flow
+  button[mat-icon-button] {
+    // Example: position: absolute; top: 10px; right: 10px;
+    // For now, keeping in flow is simpler
+    margin-top: 8px; // Align with form field input
+  }
+}
+
+.form-actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.loading-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  p { margin-top: 1rem; font-size: 1.1rem; }
+}
+
+button mat-progress-spinner { // For spinner inside button
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+}

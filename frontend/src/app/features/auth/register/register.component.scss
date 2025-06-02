@@ -1,0 +1,89 @@
+@use '@angular/material' as mat;
+
+.register-container {
+  max-width: 700px; // Stepper can be wide
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+mat-card-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: indigo, 500;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 0.5rem; // Reduced margin for stepper density
+}
+
+div[formGroupName="companyAddress"] {
+  h4 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  // Optional: display address fields in a grid
+  // display: grid;
+  // grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  // gap: 1rem;
+}
+
+
+.file-name {
+  margin-left: 10px;
+  font-style: italic;
+  color: #555;
+}
+
+mat-card-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  p a {
+    font-weight: 500;
+  }
+}
+
+.loading-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.8);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  mat-progress-bar {
+    width: 80%;
+    margin-bottom: 1rem;
+  }
+}
+
+// Stepper button alignment
+.mat-step-content div:last-child { // targets the div with action buttons in each step
+    margin-top: 16px; // Add some space above action buttons
+}
+.address-fields-grid {
+  h4 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    grid-column: 1 / -1; // Make h4 span all columns if using grid directly on it
+  }
+  // You can apply grid directly to this div that has formGroupName
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); // Responsive columns
+  gap: 0 1rem; // Gap between columns, no gap between rows (mat-form-field has bottom margin)
+
+  // If you want specific fields to span more columns, you can target them:
+  // For example, make street span full width if it's the only one on its "row" in the grid.
+  // mat-form-field:has(input[formControlName="street"]) {
+  //   grid-column: 1 / -1; /* Span full width */
+  // }
+}

@@ -1,0 +1,86 @@
+.admin-product-list-page {
+  padding: 20px;
+}
+.user-list-page {
+  padding: 20px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  h2 {
+    font-size: 1.8em;
+    margin: 0;
+  }
+}
+
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+
+  .filter-keyword {
+    flex: 2 1 300px; // Grow, shrink, basis
+  }
+  .filter-role, .filter-status {
+    flex: 1 1 200px;
+  }
+}
+
+.loading-spinner-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  p { margin-top: 10px; }
+}
+
+.table-container {
+  position: relative;
+  overflow-x: auto;
+  &.hidden { display: none; }
+}
+.table-loading-shade {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mat-progress-bar {
+    width: 100%;
+    position: absolute;
+    top: 0;
+  }
+}
+
+table {
+  width: 100%;
+}
+
+.mat-mdc-header-row, .mat-mdc-header-cell {
+  background-color: #f5f5f5;
+  font-weight: 500;
+}
+.filter-form { // Example for admin specific layout of filters
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.column-status { // For isActive column with slide toggle
+  width: 200px;
+  text-align: center;
+  .mat-slide-toggle {
+    margin-right: 8px;
+  }
+}
+.status-active { color: green; font-weight: 500; }
+.status-inactive { color: grey; }

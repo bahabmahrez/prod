@@ -1,0 +1,328 @@
+<div class="form-container admin-product-form-page">
+  <div class="form-header">
+    <button mat-icon-button (click)="goBack()" aria-label="Go back to product list" matTooltip="Back to List">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h2>{{ pageTitle }}</h2>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-view">
+    <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+    <p>Loading product details...</p>
+  </div>
+
+  <mat-card *ngIf="!isLoading && currentProduct">
+    <mat-card-subtitle>
+      Editing product: <strong>{{ currentProduct.name }}</strong> (ID: {{ currentProduct._id }})
+    </mat-card-subtitle>
+
+    <!-- Display Manufacturer Info (Read-Only for Admin) -->
+    <section class="info-section" *ngIf="currentProduct?.manufacturer as manufacturerFromProduct">
+      <h3>Manufacturer Information</h3>
+      <mat-list dense>
+        <mat-list-item>
+          <mat-icon matListItemIcon>storefront</mat-icon>
+          <span matListItemTitle>Company:</span>
+          <ng-container *ngIf="isManufacturerObject(manufacturerFromProduct); else showManufacturerId">
+            <span matListItemLine>{{ manufacturerFromProduct.companyName || 'N/A' }}</span>
+          </ng-container>
+          <ng-template #showManufacturerId>
+            <span matListItemLine>ID: {{ manufacturerFromProduct || 'N/A' }}</span>
+          </ng-template>
+        </mat-list-item>
+
+        <!-- Check if userAccount is populated -->
+        <mat-list-item
+          *ngIf="isManufacturerObject(manufacturerFromProduct) && isUserObject(manufacturerFromProduct.userAccount)">
+          <mat-icon matListItemIcon>person</mat-icon>
+          <span matListItemTitle>Contact:</span>
+          <span matListItemLine>{{ manufacturerFromProduct.userAccount.email ||
+            manufacturerFromProduct.userAccount.username }}</span>
+        </mat-list-item>
+        <!-- Optional: Show User ID if userAccount is just a string -->
+        <mat-list-item
+          *ngIf="isManufacturerObject(manufacturerFromProduct) && typeof manufacturerFromProduct.userAccount === 'string'">
+          <mat-icon matListItemIcon>person_outline</mat-icon>
+          <span matListItemTitle>User Account ID:</span>
+          <span matListItemLine>{{ manufacturerFromProduct.userAccount }}</span>
+        </mat-list-item>
+
+      </mat-list>
+    </section>
+    <mat-divider *ngIf="currentProduct.manufacturer"></mat-divider>
+
+    <mat-card-content>
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <!-- Basic Info Section -->
+        <section class="form-section">
+          <h3>Product Details</h3>
+          <mat-form-field appearance="outline">
+            <mat-label>Product Name</mat-label>
+            <input matInput formControlName="name" required>
+            <mat-error *ngIf="pf['name'].touched && pf['name'].errors?.['required']">Name is required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="4" required></textarea>
+            <mat-error *ngIf="pf['description'].touched && pf['description'].errors?.['required']">Description is
+              required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="categoryId" required>
+              <mat-option *ngFor="let category of categories$ | async" [value]="category._id">
+                {{ category.name }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="pf['categoryId'].touched && pf['categoryId'].errors?.['required']">Category is
+              required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>SKU</mat-label>
+            <input matInput formControlName="sku">
+          </mat-form-field>
+
+          <div formGroupName="price">
+            <h4>Pricing</h4>
+            <div class="price-fields">
+              <mat-form-field appearance="outline">
+                <mat-label>Amount</mat-label>
+                <input matInput type="number" formControlName="amount" min="0">
+                <mat-error *ngIf="priceCtrl.get('amount')?.errors?.['min']">Price cannot be negative.</mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Currency</mat-label>
+                <input matInput formControlName="currency" placeholder="e.g., USD" required>
+                <mat-error
+                  *ngIf="priceCtrl.get('currency')?.touched && priceCtrl.get('currency')?.errors?.['required']">Currency
+                  is required if amount is set.</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Origin</mat-label>
+            <input matInput formControlName="origin">
+          </mat-form-field>
+
+          <mat-checkbox formControlName="isActive" class="is-active-checkbox">
+            Product is Active (visible to consumers)
+          </mat-checkbox>
+        </section>
+        <mat-divider></mat-divider>
+
+        <!-- Images Section (Same as Manufacturer Form) -->
+        <section class="form-section" formArrayName="images">
+          <h3>Product Images</h3>
+          <div *ngFor="let imageGroup of images.controls; let i = index" [formGroupName]="i" class="form-array-item">
+            <h4>Image {{ i + 1 }}</h4>
+            <mat-form-field appearance="outline">
+              <mat-label>Image URL</mat-label>
+              <input matInput formControlName="url" placeholder="https://example.com/image.jpg" required>
+              <mat-error
+                *ngIf="images.controls[i]?.get('url')?.touched && images.controls[i]?.get('url')?.errors?.['required']">URL
+                is required.</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Caption (Optional)</mat-label>
+              <input matInput formControlName="caption">
+            </mat-form-field>
+            <button mat-icon-button color="warn" type="button" (click)="removeImage(i)" aria-label="Remove image">
+              <mat-icon>remove_circle_outline</mat-icon>
+            </button>
+          </div>
+          <button mat-stroked-button type="button" (click)="addImage()">
+            <mat-icon>add_photo_alternate</mat-icon> Add Image URL
+          </button>
+        </section>
+        <mat-divider></mat-divider>
+
+        <!-- Composition Section (Same as Manufacturer Form, ensure validator is applied if used) -->
+        <section class="form-section" formArrayName="composition">
+          <h3>Product Composition</h3>
+          <!-- Add error message for totalPercentageError if validator is applied to this FormArray -->
+          <mat-error *ngIf="composition.invalid && composition.touched && composition.errors?.['totalPercentageError']"
+            class="form-array-error">
+            {{ composition.errors?.['totalPercentageError'] }}
+          </mat-error>
+          <div *ngFor="let compGroup of composition.controls; let i = index" [formGroupName]="i"
+            class="form-array-item">
+            <h4>Material {{ i + 1 }}</h4>
+            <mat-form-field appearance="outline">
+              <mat-label>Material Name</mat-label>
+              <input matInput formControlName="material" required>
+              <mat-error
+                *ngIf="composition.controls[i]?.get('material')?.touched && composition.controls[i]?.get('material')?.errors?.['required']">Material
+                is required.</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Percentage (Optional)</mat-label>
+              <input matInput type="number" formControlName="percentage" min="0" max="100">
+              <span matSuffix>%</span>
+              <mat-error
+                *ngIf="composition.controls[i]?.get('percentage')?.errors?.['min'] || composition.controls[i]?.get('percentage')?.errors?.['max']">Percentage
+                must be 0-100.</mat-error>
+            </mat-form-field>
+            <button mat-icon-button color="warn" type="button" (click)="removeComposition(i)"
+              aria-label="Remove material">
+              <mat-icon>remove_circle_outline</mat-icon>
+            </button>
+          </div>
+          <button mat-stroked-button type="button" (click)="addComposition()">
+            <mat-icon>add_circle_outline</mat-icon> Add Material
+          </button>
+        </section>
+        <mat-divider></mat-divider>
+
+        <!-- Certifications Section (Same as Manufacturer Form) -->
+
+        <!-- NEW DPP Information Section -->
+        <section class="form-section" formGroupName="dppInformation">
+          <h3>Digital Product Passport (DPP) Information</h3>
+
+          <!-- Carbon Footprint -->
+          <div formGroupName="carbonFootprint">
+            <h4>Carbon Footprint</h4>
+            <mat-form-field appearance="outline">
+              <mat-label>Value</mat-label>
+              <input matInput type="number" formControlName="value" min="0">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Unit (e.g., kg CO2eq)</mat-label>
+              <input matInput formControlName="unit">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Assessment Method</mat-label>
+              <input matInput formControlName="assessmentMethod">
+            </mat-form-field>
+          </div>
+          <mat-divider></mat-divider>
+
+          <!-- Water Usage -->
+          <div formGroupName="waterUsage">
+            <h4>Water Usage</h4>
+            <mat-form-field appearance="outline">
+              <mat-label>Value</mat-label>
+              <input matInput type="number" formControlName="value" min="0">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Unit (e.g., Liters)</mat-label>
+              <input matInput formControlName="unit">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Assessment Method</mat-label>
+              <input matInput formControlName="assessmentMethod">
+            </mat-form-field>
+          </div>
+          <mat-divider></mat-divider>
+
+          <!-- Other DPP Fields -->
+          <mat-form-field appearance="outline">
+            <mat-label>Recycled Content Percentage (%)</mat-label>
+            <input matInput type="number" formControlName="recycledContentPercentage" min="0" max="100">
+            <mat-error
+              *ngIf="dppInformationGroup.get('recycledContentPercentage')?.errors?.['min'] || dppInformationGroup.get('recycledContentPercentage')?.errors?.['max']">
+              Must be between 0 and 100.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Recyclability Information</mat-label>
+            <textarea matInput formControlName="recyclabilityInformation" rows="3"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Renewable Energy Usage in Manufacturing (%)</mat-label>
+            <input matInput type="number" formControlName="renewableEnergyUsagePercentage" min="0" max="100">
+            <mat-error
+              *ngIf="dppInformationGroup.get('renewableEnergyUsagePercentage')?.errors?.['min'] || dppInformationGroup.get('renewableEnergyUsagePercentage')?.errors?.['max']">
+              Must be between 0 and 100.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>DPP Compliance Document Link (URL)</mat-label>
+            <input matInput formControlName="dppComplianceDocumentLink" placeholder="https://example.com/dpp_doc.pdf">
+            <!-- Optional: Add pattern validator error message if you add one -->
+          </mat-form-field>
+          <mat-divider></mat-divider>
+
+          <!-- Environmental Certifications FormArray -->
+          <div formArrayName="environmentalCertifications">
+            <h4>Environmental Certifications</h4>
+            <div *ngFor="let certGroup of environmentalCertifications.controls; let i = index" [formGroupName]="i"
+              class="form-array-item">
+              <h5>Certification {{ i + 1 }}</h5>
+              <mat-form-field appearance="outline">
+                <mat-label>Certification Name</mat-label>
+                <input matInput formControlName="name" required>
+                <mat-error
+                  *ngIf="environmentalCertifications.controls[i]?.get('name')?.touched && environmentalCertifications.controls[i]?.get('name')?.errors?.['required']">
+                  Name is required.
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Issuer</mat-label>
+                <input matInput formControlName="issuer" required>
+                <mat-error
+                  *ngIf="environmentalCertifications.controls[i]?.get('issuer')?.touched && environmentalCertifications.controls[i]?.get('issuer')?.errors?.['required']">
+                  Issuer is required.
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Certificate ID (Optional)</mat-label>
+                <input matInput formControlName="certId">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Valid Until (Optional)</mat-label>
+                <input matInput [matDatepicker]="pickerValidUntil" formControlName="validUntil" readonly>
+                <mat-datepicker-toggle matSuffix [for]="pickerValidUntil"></mat-datepicker-toggle>
+                <mat-datepicker #pickerValidUntil></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Link to Certificate (URL - Optional)</mat-label>
+                <input matInput formControlName="linkToCert" placeholder="https://example.com/certificate_details">
+              </mat-form-field>
+
+              <button mat-icon-button color="warn" type="button" (click)="removeEnvironmentalCertification(i)"
+                aria-label="Remove environmental certification">
+                <mat-icon>remove_circle_outline</mat-icon>
+              </button>
+            </div>
+            <button mat-stroked-button type="button" (click)="addEnvironmentalCertification()">
+              <mat-icon>add_circle_outline</mat-icon> Add Environmental Certification
+            </button>
+          </div>
+        </section>
+        <!-- END NEW DPP Information Section -->
+
+        <mat-divider></mat-divider>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button mat-stroked-button type="button" (click)="goBack()" [disabled]="isSaving">
+            Cancel
+          </button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="productForm.invalid || isSaving">
+            <span *ngIf="!isSaving">Save Product Changes</span>
+            <span *ngIf="isSaving">Saving... <mat-progress-spinner diameter="20"
+                mode="indeterminate"></mat-progress-spinner></span>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div *ngIf="!isLoading && !currentProduct" class="loading-view"> <!-- Changed to error view -->
+    <mat-icon color="warn">error_outline</mat-icon>
+    <p>Product not found or could not be loaded.</p>
+    <button mat-stroked-button (click)="goBack()">Back to Product List</button>
+  </div>
+</div>

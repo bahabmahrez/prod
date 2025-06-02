@@ -1,0 +1,63 @@
+.error-message {
+  color: var(--ion-color-danger);
+}
+
+.placeholder-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  color: var(--ion-color-medium);
+  ion-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+  }
+}
+
+ion-thumbnail {
+  --size: 60px;
+  --border-radius: 6px;
+  margin-right: 10px;
+  img {
+    object-fit: cover;
+  }
+}
+
+ion-item h2 {
+  font-weight: 600;
+  margin-bottom: 2px;
+  white-space: normal; // Allow product name to wrap
+}
+
+ion-item p.rating {
+  margin-top: 2px;
+  margin-bottom: 4px;
+  ion-icon {
+    font-size: 1em;
+    margin-right: 2px;
+  }
+}
+
+ion-item p.comment {
+  font-size: 0.9em;
+  color: var(--ion-color-medium-shade);
+  white-space: pre-wrap; // Respect newlines in comments
+  max-height: 60px; // Limit comment height, show ellipsis
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; // Show max 3 lines
+  -webkit-box-orient: vertical;
+}
+
+
+ion-item p.review-date {
+  font-size: 0.8em;
+  color: var(--ion-color-step-600, #666666); // Darker medium shade
+  margin-top: 4px;
+}
+
+ion-item-option ion-icon {
+    font-size: 1.5rem; // Make swipe option icons a bit larger
+}

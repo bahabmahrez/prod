@@ -1,0 +1,54 @@
+/* src/styles.scss */
+
+// Import the Angular Material theme if not already added to angular.json
+// (Usually, ng add @angular/material handles this by adding to angular.json,
+// but importing here is also an option if you want more control or to layer it).
+// Example: @import '@angular/material/prebuilt-themes/indigo-pink.css';
+// If it's in angular.json, you don't need to import it here again.
+
+// Import Angular Material's core theming and typography styles
+// (ng add usually sets up typography, but core styles are good to have)
+@use '@angular/material' as mat;
+
+// Include the core styles for all Angular Material components.
+@include mat.core();
+
+// Define a custom theme (optional, we're using prebuilt for now, but good to know for later)
+// For now, the prebuilt theme chosen during 'ng add' will be active.
+
+// Basic Reset/Normalization (Optional, but often good practice)
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+body {
+  font-family: Roboto, "Helvetica Neue", sans-serif; // This should be set by Material Typography
+  background-color: #f5f5f5; // A light grey background, common for dashboards
+  color: #333;
+}
+
+// Container class for consistent padding/max-width (optional, example)
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+// Basic link styling
+a {
+  color: #3f51b5; // Indigo 500 from Material palette
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// You can add more global styles or CSS variables here as needed.
+// For example:
+// :root {
+//   --primary-color: #3f51b5; // Indigo
+//   --accent-color: #ff4081;  // Pink
+// }

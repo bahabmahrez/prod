@@ -1,0 +1,66 @@
+// src/app/features/auth/login/login.component.scss
+
+// You might not even need @use '@angular/material' as mat; here if using CSS variables
+
+.login-container {
+  max-width: 450px;
+  margin: 3rem auto;
+  padding: 1rem;
+}
+
+mat-card-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: var(--mdc-theme-primary, indigo); // Using Material's primary theme color
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.login-button {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+
+mat-card-actions {
+  margin-top: 1.5rem;
+  text-align: center;
+  p a {
+    font-weight: 500;
+    color: var(--mdc-theme-primary, indigo);
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// .loading-shade {
+//   // ... your existing loading styles ...
+// }
+
+.error-message {
+  // Using Material's standard "warn" or "error" theme colors is common.
+  // These specific variables might vary slightly with MDC-based components.
+  // Inspect a mat-error or a component styled with color="warn" to find the exact CSS variables.
+  background-color: var(--mdc-theme-error-container, #fddce0); // A light error background
+  color: var(--mdc-theme-on-error-container, #b00020);     // Text on error background
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border: 1px solid var(--mdc-theme-error, #b00020);          // Error color for border
+}
+
+.general-message {
+  // For info messages, you might use tertiary colors or a custom info color
+  background-color: var(--mdc-theme-tertiary-container, #e1e3ff);
+  color: var(--mdc-theme-on-tertiary-container, #000d65);
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border: 1px solid var(--mdc-theme-tertiary, #3f51b5);
+}

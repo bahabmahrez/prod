@@ -1,0 +1,43 @@
+<div class="landing-container">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Welcome to ProductWise!</h1>
+      <p class="subtitle">Gain transparency and trust in the products you use. Discover the journey of your goods from manufacturer to you.</p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" routerLink="/auth/register">Get Started as a Manufacturer</button>
+        <button mat-stroked-button color="primary" routerLink="/auth/login" style="margin-left: 10px;">Login</button>
+        <!-- We can add a "Browse Products" button later if there's a public product listing -->
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- You can add an illustrative image or SVG here -->
+      <img src="assets/images/placeholder-hero.svg" alt="Product Journey Illustration">
+    </div>
+  </section>
+
+  <section class="features-section">
+    <h2>Key Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <mat-icon>verified_user</mat-icon>
+        <h3>Verified Manufacturers</h3>
+        <p>Connect with manufacturers whose credentials and documents are verified.</p>
+      </div>
+      <div class="feature-card">
+        <mat-icon>track_changes</mat-icon>
+        <h3>Product Transparency</h3>
+        <p>Access detailed information about product origin, composition, and certifications.</p>
+      </div>
+      <div class="feature-card">
+        <mat-icon>qr_code_scanner</mat-icon>
+        <h3>Easy QR Code Scanning</h3>
+        <p>Consumers can quickly scan QR codes to get product insights (future feature).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to bring transparency to your products?</h2>
+    <button mat-raised-button color="accent" routerLink="/auth/register">Register Your Company Today</button>
+  </section>
+</div>

@@ -1,0 +1,115 @@
+.resubmit-container {
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+mat-card-header {
+  .mat-icon {
+    font-size: 36px;
+    height: 36px;
+    width: 36px;
+  }
+}
+
+.admin-remarks {
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 1em;
+
+  &.warning {
+    background-color: #fff3e0; // Light orange/amber
+    border-left: 4px solid #ff9800; // Orange/amber
+    color: #473400;
+  }
+  h4 {
+    margin-top: 0;
+    font-weight: bold;
+  }
+}
+
+h3 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+div[formGroupName="companyAddress"] {
+  h4 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  // Optional: grid layout for address fields
+  // display: grid;
+  // grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  // gap: 1rem;
+}
+
+.document-upload-section {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+
+  h4 { margin-top: 0; }
+
+  .file-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .selected-file-name {
+    font-style: italic;
+    color: #555;
+  }
+}
+
+.existing-documents-section {
+  margin-top: 1rem;
+  h4 { margin-top: 0; }
+  .mat-list-item {
+    border-bottom: 1px solid #f0f0f0;
+    &:last-child {
+      border-bottom: none;
+    }
+    .mat-icon { color: #555; }
+    button[mat-icon-button] {
+      margin-left: auto; // Push delete button to the right
+    }
+  }
+}
+.no-documents-message {
+    padding: 1rem;
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}
+
+.actions-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+    text-align: center;
+    button {
+        margin-bottom: 0.5rem;
+    }
+}
+
+.loading-container {
+  text-align: center;
+  padding: 3rem;
+  p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+}

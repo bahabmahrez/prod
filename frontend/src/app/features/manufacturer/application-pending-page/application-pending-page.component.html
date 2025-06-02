@@ -1,0 +1,79 @@
+<div class="pending-container" *ngIf="currentUser$ | async as user">
+  <mat-card *ngIf="user.manufacturerDetails">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>hourglass_empty</mat-icon>
+      <mat-card-title>Application Pending Review</mat-card-title>
+      <mat-card-subtitle>Your application is currently being processed by our admin team.</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="status-message">
+        Thank you for registering, <strong>{{ user.firstName }} {{ user.lastName }}</strong> ({{ user.username }}).
+        Your company, <strong>{{ user.manufacturerDetails.companyName }}</strong>, application is under review.
+        You will be notified once a decision has been made.
+      </p>
+      <mat-divider></mat-divider>
+
+      <h3>Submitted Information:</h3>
+      <mat-list role="list">
+        <mat-list-item role="listitem">
+          <mat-icon matListItemIcon>business</mat-icon>
+          <span matListItemTitle>Company Name</span>
+          <span matListItemLine>{{ user.manufacturerDetails.companyName }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem" *ngIf="user.manufacturerDetails.companyEmail">
+          <mat-icon matListItemIcon>alternate_email</mat-icon>
+          <span matListItemTitle>Company Email</span>
+          <span matListItemLine>{{ user.manufacturerDetails.companyEmail }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem" *ngIf="user.manufacturerDetails.companyPhone">
+          <mat-icon matListItemIcon>phone</mat-icon>
+          <span matListItemTitle>Company Phone</span>
+          <span matListItemLine>{{ user.manufacturerDetails.companyPhone }}</span>
+        </mat-list-item>
+        <mat-list-item role="listitem" *ngIf="user.manufacturerDetails.website">
+          <mat-icon matListItemIcon>language</mat-icon>
+          <span matListItemTitle>Website</span>
+          <span matListItemLine><a [href]="user.manufacturerDetails.website" target="_blank" rel="noopener noreferrer">{{ user.manufacturerDetails.website }}</a></span>
+        </mat-list-item>
+
+        <ng-container *ngIf="user.manufacturerDetails.companyAddress as address">
+          <mat-list-item role="listitem">
+            <mat-icon matListItemIcon>location_on</mat-icon>
+            <span matListItemTitle>Company Address</span>
+            <span matListItemLine>
+              {{ address.street }}<span *ngIf="address.street && (address.city || address.state)">,</span>
+              {{ address.city }}<span *ngIf="address.city && address.state">,</span>
+              {{ address.state }} {{ address.postalCode }}
+              <span *ngIf="address.country"> ({{ address.country }})</span>
+            </span>
+          </mat-list-item>
+        </ng-container>
+      </mat-list>
+
+      <div *ngIf="user.manufacturerDetails.documents && user.manufacturerDetails.documents.length > 0">
+        <mat-divider></mat-divider>
+        <h3>Submitted Documents:</h3>
+        <mat-list role="list">
+          <mat-list-item *ngFor="let doc of user.manufacturerDetails.documents" role="listitem">
+            <mat-icon matListItemIcon>description</mat-icon>
+            <span matListItemTitle>{{ doc.documentType || 'Verification Document' }}</span>
+            <span matListItemLine>
+              <a [href]="getFullDocumentUrl(doc.filePath)" target="_blank" rel="noopener noreferrer">{{ doc.fileName }}</a>
+              (Uploaded: {{ doc.uploadedAt | date:'short' }})
+            </span>
+          </mat-list-item>
+        </mat-list>
+      </div>
+
+      <div *ngIf="user.manufacturerDetails.adminRemarks" class="admin-remarks info">
+         <h4>Admin Notes (Previous, if any):</h4>
+         <p>{{ user.manufacturerDetails.adminRemarks }}</p>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+  <div *ngIf="!user.manufacturerDetails" class="no-details-message">
+    <p>Loading manufacturer details or profile not yet fully created...</p>
+    <!-- This state should ideally not be hit if navigation and guards are correct -->
+  </div>
+</div>

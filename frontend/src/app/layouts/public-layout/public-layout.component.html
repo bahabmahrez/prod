@@ -1,0 +1,20 @@
+<header class="public-header">
+  <nav class="container">
+    <a class="logo" routerLink="/">ProductWise</a>
+    <ul class="nav-links">
+      <!-- Add [routerLinkActiveOptions]="{exact: true}" to the login link -->
+      <li><a routerLink="/auth/login" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">Login</a></li>
+      <li><a routerLink="/auth/register" routerLinkActive="active-link" class="cta-button">Get Started</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="public-main-content container">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="public-footer">
+  <div class="container">
+    <p>© {{ currentYear }} ProductWise. All rights reserved.</p>
+  </div>
+</footer> 

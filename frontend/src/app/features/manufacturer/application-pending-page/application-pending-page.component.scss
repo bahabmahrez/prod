@@ -1,0 +1,55 @@
+.pending-container {
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+mat-card-header {
+  .mat-icon {
+    font-size: 36px; // Make avatar icon larger
+    height: 36px;
+    width: 36px;
+  }
+}
+
+.status-message {
+  font-size: 1.1rem;
+  margin: 16px 0;
+  padding: 12px;
+  background-color: #e3f2fd; // Light blue background
+  border-left: 4px solid #2196f3; // Blue border
+  border-radius: 4px;
+}
+
+h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.mat-list-item {
+  .mat-icon {
+    color: #555;
+  }
+}
+.admin-remarks {
+    margin-top: 1.5rem;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 0.95em;
+
+    &.info {
+        background-color: #eef; // Light purple-blue
+        border-left: 3px solid #7b1fa2; // Purple
+    }
+    h4 {
+        margin-top: 0;
+        font-weight: 500;
+    }
+}
+
+.no-details-message {
+    text-align: center;
+    padding: 2rem;
+    color: #777;
+}

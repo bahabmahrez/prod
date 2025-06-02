@@ -1,0 +1,82 @@
+// src/app/layouts/public-layout/public-layout.component.scss
+@use '@angular/material' as mat; // For Material theming variables if needed
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; // Ensure footer stays at the bottom
+}
+
+.public-header {
+  background-color: indigo, 500; // Indigo
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  nav.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem; // Space between links
+
+    li a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 0; // Easier to click
+
+      &:hover, &.active-link {
+        // color: mat.get-color-from-palette(mat.define-palette(mat.m2-palettes-amber), 400); // Amber for hover/active
+        border-bottom: 2px solid pink, 'A200';
+      }
+    }
+
+    .cta-button { // "Get Started" button
+      background-color: pink, 'A200'; // Pink
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-weight: 500;
+
+      &:hover {
+        background-color: pink, 'A400';
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+.public-main-content {
+  flex-grow: 1; // Takes up available space, pushing footer down
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.public-footer {
+  background-color: #333;
+  color: #ccc;
+  text-align: center;
+  padding: 1.5rem 0;
+  margin-top: auto; // Pushes footer to bottom if content is short
+}
+
+// General container utility (if not already globally defined)
+// This is defined in your plan in styles.scss, so ensure it's accessible or redefine if scoped.
+// .container {
+//   max-width: 1200px;
+//   margin: 0 auto;
+//   padding: 0 15px;
+// }

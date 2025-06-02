@@ -1,0 +1,92 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden; // Prevent double scrollbars
+}
+
+.main-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100; // Keep on top
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  margin-right: 16px;
+}
+
+.sidenav-container {
+  flex: 1; // Take remaining height
+  overflow: auto; // Allow container to scroll if needed, not individual parts
+}
+
+.sidenav {
+  width: 240px; // Adjust as needed
+  border-right: 1px solid rgba(0,0,0,0.12);
+  padding-top: 10px; // Space from toolbar
+}
+
+.mat-nav-list .mat-list-item {
+  &:hover {
+    background-color: rgba(0,0,0,0.04);
+  }
+  &.active-nav-item {
+    background-color: rgba(63, 81, 181, 0.1); // Example: primary color with low opacity
+    color: #3f51b5; // Example: primary color
+    font-weight: 500;
+    .mat-icon {
+      color: #3f51b5; // Example: primary color
+    }
+  }
+}
+.status-info-sidenav {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    margin-bottom: 8px;
+    p {
+        margin: 8px 0 0 0;
+        font-size: 0.9em;
+        color: #555;
+    }
+    mat-icon {
+        font-size: 2em;
+        height: auto;
+        width: auto;
+    }
+    &.warning mat-icon {
+        color: orange; // Or your theme's warning color
+    }
+}
+
+
+.sidenav-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%; // Make sure content area can use full height
+}
+
+.main-content-area {
+  padding: 24px;
+  flex-grow: 1; // Allow content to take available space
+  overflow-y: auto; // Allow only content area to scroll
+}
+
+.content-footer {
+  text-align: center;
+  padding: 16px;
+  background-color: #f5f5f5;
+  border-top: 1px solid #e0e0e0;
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: auto; // Pushes footer to bottom if content is short
+}

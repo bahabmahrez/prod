@@ -1,0 +1,16 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%; // Make container take full height of content area
+  padding: 20px;
+}
+
+ion-button {
+  margin-top: 30px;
+}
+
+.error-message {
+  color: var(--ion-color-danger);
+}

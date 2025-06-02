@@ -1,0 +1,108 @@
+.user-form-page {
+  max-width: 800px; // Allow a bit wider for two-column layout
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+  h2 {
+    font-size: 1.8em;
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+.loading-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  min-height: 200px;
+  text-align: center;
+  p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+  .mat-icon { // For error icon in loading-view
+    font-size: 3rem;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+  }
+}
+
+mat-card-subtitle {
+  margin-bottom: 1.5rem;
+  font-size: 1.05em;
+  strong {
+    font-weight: 600;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0 20px; // Column gap, no row gap
+}
+
+mat-form-field, .is-active-container {
+  width: 100%;
+  margin-bottom: 1.25rem; // Applied to both form fields and checkbox container
+}
+
+.is-active-container {
+  display: flex;
+  flex-direction: column; // Stack checkbox and hint
+  justify-content: center; // Center checkbox if it's short
+  padding-top: 8px; // Align with mat-form-field appearance
+  .disabled-hint {
+    font-size: 0.75em;
+    color: rgba(0,0,0,0.6); // Material hint color
+  }
+}
+
+
+.is-active-checkbox + .mat-caption {
+    display: block;
+    margin-top: -0.5rem; // Adjust to align nicely below checkbox
+    margin-bottom: 1.25rem;
+    color: #666;
+}
+
+.linked-profile-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  h3 {
+    font-size: 1.2em;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+  p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95em;
+  }
+  button {
+    margin-top: 0.5rem;
+  }
+}
+
+
+.form-actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+button mat-progress-spinner {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+}

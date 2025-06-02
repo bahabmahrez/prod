@@ -1,0 +1,100 @@
+<div class="dashboard-container">
+  <div *ngIf="currentUser$ | async as user" class="welcome-header">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, {{ user.firstName || user.username }}! Overview of the ProductWise platform.</p>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-progress-spinner mode="indeterminate" diameter="60"></mat-progress-spinner>
+    <p>Loading dashboard data...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <!-- Statistics Cards -->
+    <div class="stats-grid" *ngIf="statCards.length > 0">
+      <mat-card *ngFor="let stat of statCards" class="stat-card" [ngClass]="stat.colorClass"
+                  [routerLink]="stat.routerLink || null" [queryParams]="stat.queryParams || null">
+        <mat-card-header>
+          <div mat-card-avatar class="stat-icon-wrapper">
+            <mat-icon>{{ stat.icon }}</mat-icon>
+          </div>
+          <mat-card-title>{{ stat.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="stat-value">{{ stat.value }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <mat-divider *ngIf="statCards.length > 0" class="section-divider"></mat-divider>
+
+    <!-- Quick View Sections -->
+    <div class="quick-view-grid">
+      <!-- Pending Manufacturers -->
+      <mat-card class="quick-view-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>hourglass_top</mat-icon>
+          <mat-card-title>Recent Pending Verifications</mat-card-title>
+          <mat-card-subtitle>Manufacturers awaiting approval</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngIf="recentPendingManufacturers.length > 0; else noPending">
+            <mat-list dense>
+              <mat-list-item *ngFor="let manu of recentPendingManufacturers">
+                <mat-icon matListItemIcon>storefront</mat-icon>
+                <span matListItemTitle>{{ manu.companyName }}</span>
+                <span matListItemLine>Contact: {{ getContactInfo(manu) }}</span>
+                <span matListItemMeta>{{ manu.createdAt | date:'shortDate' }}</span>
+              </mat-list-item>
+            </mat-list>
+          </div>
+          <ng-template #noPending>
+            <p class="empty-message">No pending verifications at the moment.</p>
+          </ng-template>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-button color="primary" routerLink="/admin/manufacturer-verification" [queryParams]="{status: 'pending'}">
+            View All Pending
+          </button>
+        </mat-card-actions>
+      </mat-card>
+
+      <!-- Recent Notifications -->
+      <mat-card class="quick-view-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>notifications_active</mat-icon>
+          <mat-card-title>Recent Unread Notifications</mat-card-title>
+          <mat-card-subtitle>{{ unreadNotificationTotal }} total unread</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngIf="recentNotifications.length > 0; else noNotifications">
+            <mat-list dense>
+              <mat-list-item *ngFor="let notif of recentNotifications">
+                <mat-icon matListItemIcon
+                  [ngSwitch]="notif.type">
+                    <ng-container *ngSwitchCase="'new_manufacturer_registration'">storefront</ng-container>
+                    <ng-container *ngSwitchCase="'product_report'">report_problem</ng-container>
+                    <ng-container *ngSwitchDefault>notifications</ng-container>
+                </mat-icon>
+                <span matListItemTitle class="notification-message">{{ notif.message | slice:0:70 }}{{ notif.message.length > 70 ? '...' : ''}}</span>
+                <span matListItemMeta>{{ notif.createdAt | date:'short' }}</span>
+              </mat-list-item>
+            </mat-list>
+          </div>
+          <ng-template #noNotifications>
+            <p class="empty-message">No new unread notifications.</p>
+          </ng-template>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-button color="primary" routerLink="/admin/notifications">
+            View All Notifications
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && statCards.length === 0 && recentPendingManufacturers.length === 0 && recentNotifications.length === 0" class="no-data-overall">
+      <mat-icon>info_outline</mat-icon>
+      <p>No dashboard data to display at this moment.</p>
+  </div>
+</div>

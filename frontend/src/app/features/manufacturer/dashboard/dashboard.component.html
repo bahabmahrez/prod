@@ -1,0 +1,67 @@
+<div class="dashboard-container">
+  <div *ngIf="currentUser$ | async as user" class="welcome-header">
+    <h1>Welcome, {{ user.manufacturerDetails?.companyName || user.firstName }}!</h1>
+    <p>Manage your products and company profile from here.</p>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+    <p>Loading dashboard information...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <!-- Quick Action Cards -->
+    <div class="dashboard-grid quick-actions-grid">
+      <mat-card class="dashboard-card quick-action">
+        <mat-card-header>
+          <div mat-card-avatar class="action-icon-wrapper"><mat-icon>inventory_2</mat-icon></div>
+          <mat-card-title>Manage Products</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>View, add, or edit your product listings and details.</p>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-flat-button color="primary" routerLink="/manufacturer/products">Go to Products</button>
+        </mat-card-actions>
+      </mat-card>
+
+      <mat-card class="dashboard-card quick-action">
+        <mat-card-header>
+          <div mat-card-avatar class="action-icon-wrapper"><mat-icon>business</mat-icon></div>
+          <mat-card-title>Company Profile</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>Update your company information and verification documents.</p>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-flat-button color="primary" routerLink="/manufacturer/profile">Edit Profile</button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <!-- Statistics Cards Section -->
+    <h2 class="section-title" *ngIf="stats.length > 0 && !isLoading">Your Statistics</h2>
+    <div *ngIf="stats.length > 0" class="stats-grid">
+      <mat-card *ngFor="let stat of stats" class="stat-card" [ngClass]="stat.colorClass" [routerLink]="stat.routerLink || null">
+        <mat-card-header>
+          <div mat-card-avatar class="stat-icon-wrapper">
+            <mat-icon>{{ stat.icon }}</mat-icon>
+          </div>
+          <mat-card-title>{{ stat.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="stat-value">{{ stat.value }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div *ngIf="!isLoading && stats.length === 0 && !authService.getCurrentUserValue()?.manufacturerDetails?._id" class="no-stats">
+      <!-- This message is unlikely if user is on this page, but as a fallback -->
+      <p>Could not load manufacturer details to fetch statistics.</p>
+    </div>
+     <div *ngIf="!isLoading && stats.length === 0 && authService.getCurrentUserValue()?.manufacturerDetails?._id" class="no-stats">
+      <p>No statistics to display yet. Start by adding some products!</p>
+    </div>
+
+  </div> <!-- End of !isLoading block -->
+</div>

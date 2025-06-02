@@ -1,0 +1,7 @@
+{
+  "name": "ProductWiseMobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

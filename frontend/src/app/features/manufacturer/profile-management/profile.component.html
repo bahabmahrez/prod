@@ -1,0 +1,129 @@
+<div class="profile-container" *ngIf="!isLoadingProfile && manufacturerProfile; else loadingProfileView">
+  <mat-card>
+    <mat-card-header>
+      <mat-icon mat-card-avatar>business_center</mat-icon>
+      <mat-card-title>My Company Profile</mat-card-title>
+      <mat-card-subtitle>
+        Keep your company information and documents up to date.
+        Current Status: <span [ngClass]="'status-' + manufacturerProfile.verificationStatus">{{ manufacturerProfile.verificationStatus | titlecase }}</span>
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="manufacturerProfile.adminRemarks && (manufacturerProfile.verificationStatus === 'rejected' || manufacturerProfile.verificationStatus === 'resubmit_required')"
+           class="admin-remarks"
+           [ngClass]="{'warning': manufacturerProfile.verificationStatus === 'resubmit_required', 'error': manufacturerProfile.verificationStatus === 'rejected'}">
+        <h4>Latest Admin Remarks:</h4>
+        <p>{{ manufacturerProfile.adminRemarks }}</p>
+      </div>
+      <mat-divider *ngIf="manufacturerProfile.adminRemarks && (manufacturerProfile.verificationStatus === 'rejected' || manufacturerProfile.verificationStatus === 'resubmit_required')"></mat-divider>
+
+      <!-- Company Details Form -->
+      <section class="profile-section">
+        <h3>Company Details</h3>
+        <form [formGroup]="companyDetailsForm" (ngSubmit)="onSubmitCompanyDetails()">
+          <mat-form-field appearance="outline">
+            <mat-label>Company Name</mat-label>
+            <input matInput formControlName="companyName" required
+                   [readonly]="manufacturerProfile.verificationStatus === 'approved'">
+            <mat-hint *ngIf="manufacturerProfile.verificationStatus === 'approved'">Company name cannot be changed after approval. Contact support for changes.</mat-hint>
+            <mat-error *ngIf="cdf['companyName'].touched && cdf['companyName'].errors?.['required']">Company name is required.</mat-error>
+          </mat-form-field>
+
+          <div formGroupName="companyAddress" class="address-fields-grid">
+            <h4>Company Address</h4>
+            <mat-form-field appearance="outline">
+              <mat-label>Street Address</mat-label>
+              <input matInput formControlName="street">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>City</mat-label>
+              <input matInput formControlName="city">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>State / Province</mat-label>
+              <input matInput formControlName="state">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Postal / Zip Code</mat-label>
+              <input matInput formControlName="postalCode">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Country</mat-label>
+              <input matInput formControlName="country">
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Company Contact Email</mat-label>
+            <input matInput type="email" formControlName="companyEmail">
+            <mat-error *ngIf="cdf['companyEmail'].touched && cdf['companyEmail'].errors?.['email']">Invalid email format.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Company Phone</mat-label>
+            <input matInput type="tel" formControlName="companyPhone">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Company Website</mat-label>
+            <input matInput type="url" formControlName="website" placeholder="https://example.com">
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" type="submit" [disabled]="companyDetailsForm.invalid || isSavingCompanyDetails" class="submit-button">
+            <span *ngIf="!isSavingCompanyDetails">Save Company Details</span>
+            <span *ngIf="isSavingCompanyDetails">Saving... <mat-spinner diameter="20" mode="indeterminate"></mat-spinner></span>
+          </button>
+        </form>
+      </section>
+      <mat-divider></mat-divider>
+
+      <!-- Document Management Section -->
+      <section class="profile-section">
+        <h3>Verification Documents</h3>
+        <div class="document-upload-form">
+          <h4>Upload New or Supplementary Document</h4>
+           <!-- You could add a mat-form-field for documentTypeForUpload here if you want the user to specify it -->
+          <div class="file-input-wrapper">
+            <input type="file" (change)="onFileSelected($event)" #profileFileInputEl id="profileFileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+            <button mat-stroked-button color="accent" type="button" (click)="profileFileInputEl.click()">
+              <mat-icon>attach_file</mat-icon> Choose File
+            </button>
+            <span *ngIf="selectedFileName" class="selected-file-name">{{ selectedFileName }}</span>
+          </div>
+          <button mat-raised-button color="accent" (click)="uploadDocument()" [disabled]="!selectedFile || isUploadingDocument" class="upload-button">
+            <span *ngIf="!isUploadingDocument">Upload Document</span>
+            <span *ngIf="isUploadingDocument">Uploading... <mat-spinner diameter="20" mode="indeterminate"></mat-spinner></span>
+          </button>
+        </div>
+
+        <div *ngIf="existingDocuments.length > 0" class="existing-documents-list">
+          <h4>Currently Submitted Documents</h4>
+          <mat-list role="list">
+            <mat-list-item *ngFor="let doc of existingDocuments; let i = index" role="listitem">
+              <mat-icon matListItemIcon>description</mat-icon>
+              <div matListItemTitle class="doc-name-type">
+                <a [href]="getFullDocumentUrl(doc.filePath)" target="_blank" rel="noopener noreferrer">{{ doc.fileName }}</a>
+                <span class="doc-type">({{ doc.documentType || 'Verification Document' }})</span>
+              </div>
+              <div matListItemLine class="doc-date">
+                Uploaded: {{ doc.uploadedAt | date:'mediumDate' }}
+              </div>
+              <button mat-icon-button color="warn" (click)="deleteDocument(doc._id, i)" [disabled]="isDeletingDocument" aria-label="Delete document">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </mat-list-item>
+          </mat-list>
+        </div>
+        <p *ngIf="existingDocuments.length === 0" class="no-documents-message">No documents have been uploaded yet.</p>
+      </section>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<ng-template #loadingProfileView>
+  <div class="loading-container">
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    <p>Loading your profile...</p>
+  </div>
+</ng-template>

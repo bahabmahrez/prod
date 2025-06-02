@@ -1,0 +1,61 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/profile"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Reviews</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="isLoading && myReviews.length === 0" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading your reviews...</p>
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="ion-text-center ion-padding error-message">
+    <p>{{ errorMessage }}</p>
+    <ion-button (click)="loadMyReviews()" fill="outline">Try Again</ion-button>
+  </div>
+
+  <div *ngIf="!isLoading && myReviews.length === 0 && !errorMessage" class="ion-text-center ion-padding placeholder-content">
+    <ion-icon name="chatbox-ellipses-outline" size="large" color="medium"></ion-icon>
+    <p>You haven't written any reviews yet.</p>
+    <ion-button routerLink="/tabs/search" fill="clear">Find products to review</ion-button>
+  </div>
+
+  <ion-list *ngIf="myReviews.length > 0">
+    <ion-item-sliding *ngFor="let review of myReviews" #slidingItem>
+      <!-- Pass the whole review to viewProduct -->
+      <ion-item (click)="viewProduct(review)" button detail="false">
+        <ion-thumbnail slot="start">
+          <img [src]="getProductImage(review)" [alt]="getProductName(review)" />
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ getProductName(review) }}</h2>
+          <p class="rating">
+            <ion-icon *ngFor="let i of [1,2,3,4,5]" [name]="i <= review.rating ? 'star' : 'star-outline'" color="warning"></ion-icon>
+          </p>
+          <p class="comment" *ngIf="review.comment">{{ review.comment }}</p>
+          <p class="review-date"><small>{{ review.createdAt | date:'mediumDate' }}</small></p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <!-- Pass the whole review to viewProduct -->
+        <ion-item-option color="medium" (click)="viewProduct(review); slidingItem.close()">
+          <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+          View
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="confirmDeleteReview(review._id, $event); slidingItem.close()">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          Delete
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+</ion-content>

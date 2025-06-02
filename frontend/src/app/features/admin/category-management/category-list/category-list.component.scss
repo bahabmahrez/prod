@@ -1,0 +1,78 @@
+.category-list-page {
+  padding: 20px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  h2 {
+    font-size: 1.8em;
+    margin: 0;
+  }
+  button mat-icon {
+    margin-right: 8px;
+  }
+}
+
+.filter-input {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.loading-spinner-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  p { margin-top: 10px; }
+}
+
+.table-container {
+  position: relative;
+  overflow-x: auto;
+  &.hidden { display: none; }
+}
+.table-loading-shade {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mat-progress-bar {
+    width: 100%;
+    position: absolute;
+    top: 0;
+  }
+}
+
+
+table {
+  width: 100%;
+}
+
+.column-description {
+  max-width: 300px; // Limit description width
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.column-status {
+  width: 180px; // Give status column a bit more space for toggle and text
+  text-align: center;
+  .mat-slide-toggle {
+    margin-right: 8px;
+  }
+}
+.status-active { color: green; font-weight: 500; }
+.status-inactive { color: grey; }
+
+.mat-mdc-header-row, .mat-mdc-header-cell {
+  background-color: #f5f5f5;
+  font-weight: 500;
+}
