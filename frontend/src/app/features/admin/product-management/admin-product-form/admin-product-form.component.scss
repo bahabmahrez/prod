@@ -67,14 +67,18 @@ mat-form-field, .is-active-checkbox {
 
 .form-array-item {
   // ... (same as manufacturer form)
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 12px;
-  border: 1px dashed #ccc;
-  margin-bottom: 12px;
-  border-radius: 4px;
-  position: relative;
+  display: flex; // Use flex for better alignment of fields and preview
+  flex-wrap: wrap; // Allow items to wrap on smaller screens
+  align-items: flex-start; // Align items to the top
+  gap: 1rem; // Space between elements within an image entry
+  border-bottom: 1px solid #eee; // Separator for each image entry
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+
+  &:last-child {
+    border-bottom: none; // No border for the last item
+    padding-bottom: 0;
+  }
   mat-form-field { flex-grow: 1; margin-bottom: 0; }
   button[mat-icon-button] { margin-top: 8px; }
 }
@@ -99,4 +103,37 @@ button mat-progress-spinner {
   display: inline-block;
   vertical-align: middle;
   margin-left: 8px;
+}
+.image-form-fields {
+  flex: 1 1 300px; // Allow fields to take up space, min-width 300px
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; // Space between URL and Caption fields
+}
+
+.image-preview-container {
+  flex: 0 0 150px; // Fixed width for preview, doesn't grow or shrink initially
+  height: 150px;    // Fixed height for preview
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9f9f9; // Light background for the preview area
+  border-radius: 4px;
+  overflow: hidden; // Ensure image stays within bounds
+  margin-top: 5px; // Space above the preview if fields are above
+}
+
+.image-preview {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; // 'cover' might crop, 'contain' shows the whole image
+}
+
+.image-error-text {
+  font-size: 0.8em;
+  color: #f44336; // Material Red or your $warn-color
+  width: 100%; // Span across the preview container if needed
+  text-align: center;
+  margin-top: 4px;
 }

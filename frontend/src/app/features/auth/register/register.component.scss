@@ -1,48 +1,108 @@
-@use '@angular/material' as mat;
+// Option 1: If you have a shared _auth-variables.scss or similar with color definitions
+// @import '../../../styles/variables'; // Path to your SCSS variables if global
+// @import '../_auth-layout.scss'; // If you created this for background and common card style
 
-.register-container {
-  max-width: 700px; // Stepper can be wide
-  margin: 2rem auto;
-  padding: 1rem;
+// Option 2: Define some basic colors locally if not using a shared file yet
+$primary-color: #3f51b5; // Example Indigo
+$warn-color: #f44336;   // Example Red
+$text-dark: #333;
+$text-medium: #555;
+$background-card: rgba(255, 255, 255, 0.97);
+
+// Assuming the .auth-page-container styles for background image are applied globally or via _auth-layout.scss
+// These styles are specific to the register form itself.
+
+.register-container { // This class is on the top-level div in your HTML for this component
+  // If not using a shared _auth-layout.scss, you'd put background image styles here:
+  // display: flex;
+  // justify-content: center;
+  // align-items: center;
+  // min-height: 100vh;
+  // padding: 20px;
+  // box-sizing: border-box;
+  // background-image: url('assets/images/your-background.jpg');
+  // background-size: cover;
+  // background-position: center;
+
+  mat-card {
+    max-width: 700px;
+    margin: 2rem auto; // Center card if container doesn't do flex centering
+    padding: 2rem;     // More padding for the card content
+    // background-color: $background-card; // If not set by a shared style
+  }
 }
 
 mat-card-title {
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem; // More space
   font-size: 1.8rem;
-  color: indigo, 500;
+  font-weight: 500;
+  color: $primary-color; // Using defined SCSS variable
 }
 
 mat-form-field {
   width: 100%;
-  margin-bottom: 0.5rem; // Reduced margin for stepper density
+  margin-bottom: 0.75rem; // Adjusted for stepper density
 }
 
+// General error display area styling
+.general-error-area {
+  background-color: rgba(244, 67, 54, 0.1); // Light red
+  color: $warn-color;
+  padding: 10px 15px;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+  text-align: center;
+  border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+
 div[formGroupName="companyAddress"] {
+  h4 {
+    margin-top: 1.25rem;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    color: $text-dark;
+    font-size: 1.1em; // Slightly larger heading for address section
+  }
+}
+
+.address-fields-grid {
+  // Styles from your original SCSS
   h4 {
     margin-top: 1rem;
     margin-bottom: 0.5rem;
     font-weight: 500;
+    grid-column: 1 / -1;
+    color: $text-dark;
   }
-  // Optional: display address fields in a grid
-  // display: grid;
-  // grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  // gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0 1rem;
 }
-
 
 .file-name {
   margin-left: 10px;
   font-style: italic;
-  color: #555;
+  color: $text-medium;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 mat-card-actions {
   margin-top: 1.5rem;
   display: flex;
   justify-content: center;
+  padding-top: 1rem; 
+  border-top: 1px solid #eee; 
+
   p a {
     font-weight: 500;
+    color: $primary-color;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -52,38 +112,34 @@ mat-card-actions {
   left: 0;
   bottom: 0;
   right: 0;
-  background: rgba(255, 255, 255, 0.8);
-  z-index: 10;
+  background: rgba(255, 255, 255, 0.85); 
+  z-index: 100;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
-  mat-progress-bar {
-    width: 80%;
+  border-radius: 8px; 
+  mat-spinner { 
     margin-bottom: 1rem;
   }
-}
-
-// Stepper button alignment
-.mat-step-content div:last-child { // targets the div with action buttons in each step
-    margin-top: 16px; // Add some space above action buttons
-}
-.address-fields-grid {
-  h4 {
-    margin-top: 1rem;
-    margin-bottom: 0.5rem;
+  p {
     font-weight: 500;
-    grid-column: 1 / -1; // Make h4 span all columns if using grid directly on it
+    color: $text-dark;
   }
-  // You can apply grid directly to this div that has formGroupName
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); // Responsive columns
-  gap: 0 1rem; // Gap between columns, no gap between rows (mat-form-field has bottom margin)
+}
 
-  // If you want specific fields to span more columns, you can target them:
-  // For example, make street span full width if it's the only one on its "row" in the grid.
-  // mat-form-field:has(input[formControlName="street"]) {
-  //   grid-column: 1 / -1; /* Span full width */
-  // }
+.mat-step-content div:last-of-type { 
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0; 
+  display: flex;
+  justify-content: flex-end; 
+
+  button:not(:last-child) {
+    margin-right: 8px;
+  }
+}
+
+mat-error {
+  font-size: 0.8em; 
 }

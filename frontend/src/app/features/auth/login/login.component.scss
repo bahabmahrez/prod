@@ -1,66 +1,124 @@
-// src/app/features/auth/login/login.component.scss
+// ----- Basic Style Variables -----
+// These are like nicknames for colors and spacing, making it easy to change later.
 
-// You might not even need @use '@angular/material' as mat; here if using CSS variables
+$primary-color: #3f51b5;   // A standard blue, often used for primary actions.
+$error-color: #f44336;     // A standard red, for error messages.
+$light-grey-bg: #f5f5f5;   // A light background for the page.
+$white-color: #ffffff;       // White, for the card background.
+$text-color-dark: #333333;  // Dark text for good readability.
+$spacing-unit: 16px;       // A standard unit for margins and padding.
+
+// ----- Main Container for the Login Page -----
+// This centers the login card on the page.
 
 .login-container {
-  max-width: 450px;
-  margin: 3rem auto;
-  padding: 1rem;
-}
+  display: flex;              // Uses flexbox to easily center items.
+  justify-content: center;    // Centers the card horizontally.
+  align-items: center;        // Centers the card vertically.
+  min-height: 100vh;          // Makes the container at least as tall as the screen.
+  background-color: $light-grey-bg; // Sets a light grey background for the whole page.
+  padding: $spacing-unit;     // Adds some space around the edges of the page.
+  box-sizing: border-box;     // Ensures padding doesn't add to the total width/height.
 
-mat-card-title {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  font-size: 1.8rem;
-  color: var(--mdc-theme-primary, indigo); // Using Material's primary theme color
-}
+  // ----- The Login Card Itself -----
+  mat-card {
+    max-width: 400px;         // Limits how wide the card can get.
+    width: 100%;              // Makes the card take up available space, up to max-width.
+    padding: $spacing-unit * 1.5; // Adds space inside the card.
+    background-color: $white-color; // Sets the card background to white.
+    border-radius: 8px;       // Slightly rounds the corners of the card.
 
-mat-form-field {
-  width: 100%;
-  margin-bottom: 1rem;
-}
+    // ----- Title of the Login Card -----
+    mat-card-title {
+      text-align: center;     // Centers the "Login to ProductWise" text.
+      font-size: 1.5rem;      // Makes the title text a bit larger.
+      margin-bottom: $spacing-unit * 1.5; // Adds space below the title.
+      color: $primary-color;  // Uses our defined primary color for the title.
+    }
 
-.login-button {
-  width: 100%;
-  padding: 0.75rem;
-  font-size: 1rem;
-}
+    // ----- Content Area of the Card (where the form is) -----
+    mat-card-content {
+      position: relative;     // Needed so the .loading-shade can be positioned correctly.
 
-mat-card-actions {
-  margin-top: 1.5rem;
-  text-align: center;
-  p a {
-    font-weight: 500;
-    color: var(--mdc-theme-primary, indigo);
-    text-decoration: none;
-    &:hover {
-      text-decoration: underline;
+      // ----- Loading Indicator -----
+      // This appears when `isLoading` is true.
+      .loading-shade {
+        position: absolute;     // Takes it out of the normal flow, overlays on content.
+        top: 0; left: 0; right: 0; bottom: 0; // Makes it cover the whole mat-card-content.
+        background: rgba(255, 255, 255, 0.9); // Semi-transparent white background.
+        display: flex;
+        flex-direction: column; // Stack spinner and text vertically.
+        align-items: center;
+        justify-content: center;
+        z-index: 10;            // Ensures it's on top of other form elements.
+
+        mat-progress-bar {
+          margin-bottom: $spacing-unit; // Space between progress bar and text.
+        }
+        p {
+          font-weight: 500;     // Makes the "Logging in..." text slightly bolder.
+        }
+      }
+
+      // ----- The Login Form -----
+      form {
+        display: flex;
+        flex-direction: column; // Stacks form fields and button vertically.
+
+        // ----- Messages (General Info or Errors) -----
+        .general-message,
+        .error-message {
+          padding: $spacing-unit * 0.75;
+          margin-bottom: $spacing-unit;
+          border-radius: 4px;
+          text-align: center;
+        }
+
+        .general-message { // For successful actions or info
+          background-color: #e3f2fd; // Light blue background
+          color: #1e88e5;            // Darker blue text
+        }
+
+        .error-message { // For login errors
+          background-color: #ffebee; // Light red background
+          color: $error-color;       // Uses our defined error color for text.
+        }
+
+        // ----- Form Fields (Email, Password) -----
+        mat-form-field {
+          width: 100%;                // Makes each form field take the full width.
+          margin-bottom: $spacing-unit * 0.75; // Adds a little space below each field.
+
+          // ----- Error Messages within Form Fields -----
+          // e.g., "Email or Username is required."
+          mat-error {
+            font-size: 0.8rem;       // Makes the error text slightly smaller.
+          }
+        }
+
+        // ----- Login Button -----
+        .login-button {
+          margin-top: $spacing-unit; // Adds space above the login button.
+          padding: ($spacing-unit * 0.75) 0; // Makes the button a bit taller.
+          // `color="primary"` in HTML usually handles the button's main colors.
+        }
+      }
+    }
+
+    // ----- Actions Below the Card (Forgot Password, Register) -----
+    mat-card-actions {
+      margin-top: $spacing-unit;   // Space above the actions section.
+      padding-top: $spacing-unit;  // Space within the actions section, above the links.
+      border-top: 1px solid #eeeeee; // A light line to separate actions from content.
+
+      .actions-container {
+        display: flex;
+        flex-direction: column;   // Stacks the links.
+        align-items: center;      // Centers the links.
+        text-align: center;       // Ensures text within <p> tags is centered.
+
+        
+      }
     }
   }
-}
-
-// .loading-shade {
-//   // ... your existing loading styles ...
-// }
-
-.error-message {
-  // Using Material's standard "warn" or "error" theme colors is common.
-  // These specific variables might vary slightly with MDC-based components.
-  // Inspect a mat-error or a component styled with color="warn" to find the exact CSS variables.
-  background-color: var(--mdc-theme-error-container, #fddce0); // A light error background
-  color: var(--mdc-theme-on-error-container, #b00020);     // Text on error background
-  padding: 10px;
-  border-radius: 4px;
-  margin-bottom: 1rem;
-  border: 1px solid var(--mdc-theme-error, #b00020);          // Error color for border
-}
-
-.general-message {
-  // For info messages, you might use tertiary colors or a custom info color
-  background-color: var(--mdc-theme-tertiary-container, #e1e3ff);
-  color: var(--mdc-theme-on-tertiary-container, #000d65);
-  padding: 10px;
-  border-radius: 4px;
-  margin-bottom: 1rem;
-  border: 1px solid var(--mdc-theme-tertiary, #3f51b5);
 }

@@ -41,9 +41,14 @@
       </form>
     </mat-card-content>
     <mat-card-actions>
-      <p>Don't have a manufacturer account? <a routerLink="/auth/register">Register here</a></p>
-      <!-- Add Forgot Password link later -->
-      <!-- <p><a routerLink="/auth/forgot-password">Forgot Password?</a></p> -->
+      <div class="actions-container">
+        <p class="forgot-password-link">
+          <a routerLink="/auth/request-password-reset">Forgot Password?</a>
+        </p>
+        <p class="register-link">
+          Don't have an account? <a routerLink="/auth/register">Register here</a>
+        </p>
+      </div>
     </mat-card-actions>
   </mat-card>
 </div>

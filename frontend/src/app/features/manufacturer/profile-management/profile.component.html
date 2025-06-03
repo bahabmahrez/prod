@@ -86,9 +86,6 @@
            <!-- You could add a mat-form-field for documentTypeForUpload here if you want the user to specify it -->
           <div class="file-input-wrapper">
             <input type="file" (change)="onFileSelected($event)" #profileFileInputEl id="profileFileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
-            <button mat-stroked-button color="accent" type="button" (click)="profileFileInputEl.click()">
-              <mat-icon>attach_file</mat-icon> Choose File
-            </button>
             <span *ngIf="selectedFileName" class="selected-file-name">{{ selectedFileName }}</span>
           </div>
           <button mat-raised-button color="accent" (click)="uploadDocument()" [disabled]="!selectedFile || isUploadingDocument" class="upload-button">

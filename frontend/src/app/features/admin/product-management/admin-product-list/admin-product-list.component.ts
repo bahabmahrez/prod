@@ -33,7 +33,7 @@ interface AdminProductForList extends Product {
   selector: 'app-admin-product-list',
   standalone: true,
   imports: [
-    CommonModule, RouterLink, ReactiveFormsModule, MatTableModule, MatPaginatorModule,
+    CommonModule, ReactiveFormsModule, MatTableModule, MatPaginatorModule,
     MatSortModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule,
     MatIconModule, MatSlideToggleModule, MatProgressSpinnerModule, MatProgressBarModule,
     MatTooltipModule, DatePipe, CurrencyPipe

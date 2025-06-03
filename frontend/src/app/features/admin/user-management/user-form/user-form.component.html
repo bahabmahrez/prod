@@ -56,7 +56,7 @@
           <mat-form-field appearance="outline">
             <mat-label>User Role</mat-label>
             <mat-select formControlName="role" required
-                        [disabled]="currentUserBeingEdited?._id === authService.getCurrentUserValue()?._id && currentUserBeingEdited?.role === 'admin'">
+                        [disabled]="currentUserBeingEdited._id === authService.getCurrentUserValue()?._id && currentUserBeingEdited.role === 'admin'">
               <mat-option *ngFor="let roleOpt of userRoles" [value]="roleOpt.value">
                 {{ roleOpt.viewValue }}
               </mat-option>
@@ -69,7 +69,7 @@
 
           <div class="is-active-container">
              <mat-checkbox formControlName="isActive" class="is-active-checkbox"
-                          [disabled]="currentUserBeingEdited?._id === authService.getCurrentUserValue()?._id && currentUserBeingEdited?.role === 'admin'">
+                          [disabled]="currentUserBeingEdited._id === authService.getCurrentUserValue()?._id && currentUserBeingEdited.role === 'admin'">
               User Account is Active
             </mat-checkbox>
             <mat-hint *ngIf="currentUserBeingEdited?._id === authService.getCurrentUserValue()?._id && currentUserBeingEdited?.role === 'admin'" class="disabled-hint">

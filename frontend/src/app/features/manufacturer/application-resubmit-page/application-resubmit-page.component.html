@@ -74,9 +74,6 @@
         <h4>Upload New Document</h4>
         <div class="file-input-wrapper">
           <input type="file" (change)="onFileSelected($event)" #fileInputResubmitEl id="fileInputResubmit" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
-          <button mat-stroked-button color="accent" type="button" (click)="fileInputResubmitEl.click()">
-            <mat-icon>attach_file</mat-icon> Choose File
-          </button>
           <span *ngIf="selectedFileName" class="selected-file-name">{{ selectedFileName }}</span>
         </div>
         <!-- You can add a form field for documentTypeForUpload if it's not hardcoded -->

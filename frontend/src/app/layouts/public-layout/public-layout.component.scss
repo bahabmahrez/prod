@@ -1,5 +1,3 @@
-// src/app/layouts/public-layout/public-layout.component.scss
-@use '@angular/material' as mat; // For Material theming variables if needed
 
 :host {
   display: flex;
@@ -22,7 +20,7 @@
   .logo {
     font-size: 1.5rem;
     font-weight: bold;
-    color: white;
+    color: rgb(25, 58, 119);
     text-decoration: none;
   }
 
@@ -34,7 +32,7 @@
     gap: 1.5rem; // Space between links
 
     li a {
-      color: white;
+      color: rgb(25, 58, 119);
       text-decoration: none;
       padding: 0.5rem 0; // Easier to click
 

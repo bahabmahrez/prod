@@ -1,6 +1,6 @@
 import {
   MatCommonModule
-} from "./chunk-JC3GQK3U.js";
+} from "./chunk-QPYECZOS.js";
 import {
   Directive,
   NgModule,
@@ -80,4 +80,4 @@ export {
   setLines,
   MatLineModule
 };
-//# sourceMappingURL=chunk-GVTAVVBX.js.map
+//# sourceMappingURL=chunk-TCI6H5YA.js.map

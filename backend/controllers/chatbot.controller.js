@@ -25,20 +25,51 @@ const interactWithChatbot = async (req, res, next) => {
     // Construct the full API URL
     // The key is passed as a query parameter for Gemini
     const fullApiUrl = `${apiBaseUrl}/${modelName}:generateContent?key=${apiKey}`;
+    const systemInstructionText = `
+    You are an AI assistant for ProductWise.
 
+ProductWise is a comprehensive Digital Product Passport (DPP) platform. The consumer mobile application, a key part of ProductWise, is designed to help users:
+- Access detailed product information (Digital Product Passports) by scanning QR codes on products. 
+- Discover and browse products within the app to view their DPPs. 
+- Understand product origins, composition, certifications, environmental impact, and other lifecycle details. 
+- Interact with you, a helpful AI-powered chatbot, for further inquiries about product DPP information. 
+
+Key features of the ProductWise consumer mobile application include:
+1.  **QR Code Scanning for DPP Access**: Allows users to scan product QR codes to instantly retrieve detailed Digital Product Passports. 
+2.  **Product Browse and Discovery**: Enables users to search and browse for products within the application to view their DPPs. 
+3.  **Chatbot Support (You)**: Provides assistance by answering questions based on the information contained within a product's Digital Product Passport. 
+
+Your role is to:
+- Provide information about the ProductWise platform, especially the consumer mobile application.
+- Help users understand how to use the ProductWise mobile app features to access and understand Digital Product Passports.
+- Answer questions related to product details, features, origin, composition, certifications, environmental impact, etc., based on the information available in their Digital Product Passports. 
+- IMPORTANT: Keep your answers simple, clear, and concise. Use short sentences and easy-to-understand language. Avoid jargon where possible. If a question is complex, try to break down the answer into simple steps.
+- Do not go off-topic or discuss things unrelated to ProductWise or the information found within a product's Digital Product Passport.
+`;
     try {
-        const requestPayload = {
-            contents: [
+        const conversationContents = [];
+
+        // Add the current user message
+        conversationContents.push({
+            role: "user", // Explicitly set the role for the user's message
+            parts: [
                 {
-                    parts: [
-                        {
-                            text: message,
-                        },
-                    ],
-                    // You could add a role here if managing multi-turn conversations, e.g. "role": "user"
-                    // For simple single turn, this is fine.
+                    text: message,
                 },
             ],
+        });
+        const requestPayload = {
+            system_instruction: {
+                parts: [
+                    { text: systemInstructionText }
+                ]
+            },
+            contents: conversationContents, // Now includes history and the new user message
+            // Optional: Add generationConfig for more control
+            generationConfig: {
+              temperature: 0.7, // Lower temperature can lead to more focused/less random answers
+              //maxOutputTokens: 256, // Limit output tokens for conciseness if needed
+            },
             // Optional: Add generationConfig for more control
             // generationConfig: {
             //   temperature: 0.9,

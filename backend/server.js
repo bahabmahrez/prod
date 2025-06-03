@@ -14,7 +14,8 @@ const adminRoutes = require('./routes/admin.routes');
 const chatbotRoutes = require('./routes/chatbot.routes');  
 const userRoutes = require('./routes/user.routes');     
 const productReviewRouter = require('./routes/productReview.routes'); // Or your original review.routes.js
-const directReviewRouter = require('./routes/directReview.routes');     
+const directReviewRouter = require('./routes/directReview.routes');   
+const path = require('path');  
 const { notFound, errorHandler } = require('./middleware/error.middleware'); 
 // 2. Load environment variables from .env file
 
@@ -51,6 +52,7 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser()); 
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); 
  // <--- USE for global error handling
 // 7. Simple test route
 app.get('/', (req, res) => {

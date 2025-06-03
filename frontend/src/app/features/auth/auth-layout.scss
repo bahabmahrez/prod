@@ -1,0 +1,154 @@
+// --- Define SCSS Color Variables (examples, adjust to your actual palette) ---
+$primary-color: #3f51b5; // Example: Material Indigo 500
+$primary-color-dark: #303f9f; // Example: Material Indigo 700
+$accent-color: #ff4081; // Example: Material Pink A200
+$warn-color: #f44336; // Example: Material Red 500
+
+$text-dark: #212121; // For primary text
+$text-medium: #757575; // For secondary text
+$text-light: #ffffff; // For text on dark backgrounds
+
+$background-card: rgba(255, 255, 255, 0.97); // Slightly transparent white for cards
+$background-page: #f0f0f0; // If needed for parts not covered by image
+
+$error-text: $warn-color;
+$error-background-light: rgba(244, 67, 54, 0.1);
+$error-border: rgba(244, 67, 54, 0.3);
+
+$info-text: $primary-color-dark; // Or a specific info color like a blue
+$info-background-light: rgba(63, 81, 181, 0.1);
+$info-border: rgba(63, 81, 181, 0.3);
+
+
+// This class will be the main wrapper for both login and register pages
+.auth-page-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background-image: url('assets/images/bg_auth.jpeg'); // Path to your background image
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    mat-card {
+        width: 100%;
+        padding: 25px 30px;
+        border-radius: 8px;
+        background-color: $background-card;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    mat-card-title {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+        font-weight: 500;
+        color: $primary-color-dark; // Using SCSS variable
+    }
+
+    mat-form-field {
+        width: 100%;
+    }
+
+    button[mat-raised-button][color="primary"],
+    button[mat-raised-button][type="submit"] {
+        width: 100%;
+        padding: 12px 0;
+        font-size: 1rem;
+        margin-top: 20px;
+        // background-color and text color are handled by Angular Material's "color" input
+    }
+
+    mat-card-actions {
+        text-align: center;
+        padding-top: 15px;
+        margin-top: 15px;
+        border-top: 1px solid #e0e0e0;
+
+        p {
+            margin: 10px 0;
+            font-size: 0.9em;
+            color: $text-medium;
+
+            a {
+                font-weight: 500;
+                text-decoration: none;
+                color: $primary-color; // Using SCSS variable
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+
+    .error-message,
+    .general-message {
+        text-align: center;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+        font-size: 0.9em;
+    }
+
+    .error-message {
+        background-color: $error-background-light;
+        color: $error-text;
+        border: 1px solid $error-border;
+    }
+
+    .general-message {
+        background-color: $info-background-light;
+        color: $info-text;
+        border: 1px solid $info-border;
+    }
+
+    .loading-shade {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.85);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+
+        mat-progress-bar,
+        mat-spinner {
+            width: 70%;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-weight: 500;
+            color: $text-dark;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-page-container {
+        padding: 10px;
+        min-height: calc(100vh - 20px);
+
+        mat-card {
+            padding: 20px 15px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        mat-card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+    }
+}

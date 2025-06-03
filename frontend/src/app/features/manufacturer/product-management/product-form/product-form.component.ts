@@ -196,6 +196,9 @@ export class ProductFormComponent implements OnInit {
   addImage(): void { this.images.push(this.createImageGroup()); }
   removeImage(index: number): void { this.images.removeAt(index); }
 
+  onImageError(event: Event, index: number): void {
+    console.warn(`Image at index ${index} failed to load:`, (event.target as HTMLImageElement).src);
+  }
   // --- Composition FormArray (no changes) ---
   get composition(): FormArray { return this.productForm.get('composition') as FormArray; }
   createCompositionGroup(material: string = '', percentage?: number | null): FormGroup {

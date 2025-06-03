@@ -1,6 +1,7 @@
 import {
   _DisposeViewRepeaterStrategy
 } from "./chunk-CNYQCJKT.js";
+import "./chunk-JXBCBRYI.js";
 import {
   ScrollingModule,
   ViewportRuler
@@ -12,15 +13,14 @@ import {
   _ViewRepeaterOperation,
   isDataSource
 } from "./chunk-SFLNACDH.js";
-import "./chunk-JXBCBRYI.js";
 import "./chunk-2O4WY5GE.js";
 import {
   MatCommonModule
-} from "./chunk-JC3GQK3U.js";
-import "./chunk-OPHDUUQE.js";
+} from "./chunk-QPYECZOS.js";
 import {
   Directionality
 } from "./chunk-X2KBHNSN.js";
+import "./chunk-BGG6W6LZ.js";
 import {
   Platform,
   _isNumberValue

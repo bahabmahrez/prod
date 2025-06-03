@@ -102,13 +102,7 @@ const productSchema = new mongoose.Schema(
     }
 );
 
-// Optional: Pre-save hook to ensure qrCodeData is set (if based on _id)
-// productSchema.pre('save', function(next) {
-//     if (this.isNew && !this.qrCodeData) {
-//         this.qrCodeData = this._id.toString();
-//     }
-//     next();
-// });
+
 
 const Product = mongoose.model('Product', productSchema);
 

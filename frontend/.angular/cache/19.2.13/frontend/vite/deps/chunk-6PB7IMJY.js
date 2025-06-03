@@ -4,16 +4,16 @@ import {
   TemplatePortal
 } from "./chunk-RWOUMGTP.js";
 import {
-  ScrollDispatcher,
-  ScrollingModule,
-  ViewportRuler
-} from "./chunk-IXZ4OCLE.js";
-import {
   _isTestEnvironment
 } from "./chunk-42FJBLFI.js";
 import {
   coerceCssPixelValue
 } from "./chunk-JXBCBRYI.js";
+import {
+  ScrollDispatcher,
+  ScrollingModule,
+  ViewportRuler
+} from "./chunk-IXZ4OCLE.js";
 import {
   supportsScrollBehavior
 } from "./chunk-2O4WY5GE.js";
@@ -23,15 +23,15 @@ import {
   _getEventTarget,
   coerceArray,
   hasModifierKey
-} from "./chunk-JC3GQK3U.js";
-import {
-  _CdkPrivateStyleLoader,
-  _bindEventWithOptions
-} from "./chunk-OPHDUUQE.js";
+} from "./chunk-QPYECZOS.js";
 import {
   BidiModule,
   Directionality
 } from "./chunk-X2KBHNSN.js";
+import {
+  _CdkPrivateStyleLoader,
+  _bindEventWithOptions
+} from "./chunk-BGG6W6LZ.js";
 import {
   Platform
 } from "./chunk-PCJYUZYI.js";
@@ -2895,4 +2895,4 @@ export {
   CdkConnectedOverlay,
   OverlayModule
 };
-//# sourceMappingURL=chunk-BZ3SY3UB.js.map
+//# sourceMappingURL=chunk-6PB7IMJY.js.map

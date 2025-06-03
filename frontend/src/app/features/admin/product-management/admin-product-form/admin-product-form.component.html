@@ -114,23 +114,39 @@
         </section>
         <mat-divider></mat-divider>
 
-        <!-- Images Section (Same as Manufacturer Form) -->
+        <!-- Images Section -->
         <section class="form-section" formArrayName="images">
           <h3>Product Images</h3>
-          <div *ngFor="let imageGroup of images.controls; let i = index" [formGroupName]="i" class="form-array-item">
+          <div *ngFor="let imageGroup of images.controls; let i = index" [formGroupName]="i"
+            class="form-array-item image-entry"> <!-- Added class image-entry -->
             <h4>Image {{ i + 1 }}</h4>
-            <mat-form-field appearance="outline">
-              <mat-label>Image URL</mat-label>
-              <input matInput formControlName="url" placeholder="https://example.com/image.jpg" required>
-              <mat-error
-                *ngIf="images.controls[i]?.get('url')?.touched && images.controls[i]?.get('url')?.errors?.['required']">URL
-                is required.</mat-error>
-            </mat-form-field>
-            <mat-form-field appearance="outline">
-              <mat-label>Caption (Optional)</mat-label>
-              <input matInput formControlName="caption">
-            </mat-form-field>
-            <button mat-icon-button color="warn" type="button" (click)="removeImage(i)" aria-label="Remove image">
+            <div class="image-form-fields"> <!-- Wrapper for fields -->
+              <mat-form-field appearance="outline">
+                <mat-label>Image URL</mat-label>
+                <input matInput formControlName="url" placeholder="https://example.com/image.jpg" required>
+                <mat-error
+                  *ngIf="images.controls[i]?.get('url')?.touched && images.controls[i]?.get('url')?.errors?.['required']">URL
+                  is required.</mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Caption (Optional)</mat-label>
+                <input matInput formControlName="caption">
+              </mat-form-field>
+            </div>
+
+            <!-- Image Preview Section -->
+            <div class="image-preview-container" *ngIf="imageGroup.get('url')?.value">
+              <img [src]="imageGroup.get('url')?.value" alt="Image {{ i + 1 }} Preview" class="image-preview"
+                (error)="onImageError($event, i)"> <!-- Handle broken image links -->
+              <p *ngIf="imageGroup.get('url')?.value && imageGroup.get('url')?.invalid && imageGroup.get('url')?.errors?.['pattern']"
+                class="image-error-text">
+                Invalid image URL format.
+              </p>
+            </div>
+            <!-- End Image Preview Section -->
+
+            <button mat-icon-button color="warn" type="button" (click)="removeImage(i)" aria-label="Remove image"
+              class="remove-image-button">
               <mat-icon>remove_circle_outline</mat-icon>
             </button>
           </div>

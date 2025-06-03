@@ -13,19 +13,22 @@
     </ion-toolbar>
   </ion-header>
 
-  <div class="container ion-text-center">
-    <p>Tap the button below to scan a product's QR code.</p>
-    <ion-button expand="block" (click)="startScan()" shape="round" size="large">
-      <ion-icon slot="start" name="qr-code-outline"></ion-icon>
-      Start Scan
-    </ion-button>
+  <div class="container ion-text-center" *ngIf="!isScannerActive">
+  <p>Tap the button below to scan a product's QR code.</p>
+  <ion-button expand="block" (click)="startScan()" shape="round" size="large">
+    <ion-icon slot="start" name="qr-code-outline"></ion-icon>
+    Start Scan
+  </ion-button>
+</div>
 
-    <!-- For displaying scan result or errors temporarily -->
-    <div *ngIf="scanResult" class="ion-margin-top">
-      <strong>Scanned Data:</strong> {{ scanResult }}
-    </div>
-    <div *ngIf="scanError" class="ion-margin-top error-message">
-      <strong>Error:</strong> {{ scanError }}
-    </div>
-  </div>
+<div class="container ion-text-center" *ngIf="isScannerActive" style="position: absolute; bottom: 50px; left: 0; right: 0;">
+   <ion-button color="danger" (click)="stopScan()">Cancel Scan</ion-button>
+</div>
+
+<div *ngIf="!isScannerActive && scanResult" class="ion-margin-top">
+  <strong>Scanned Data:</strong> {{ scanResult }}
+</div>
+<div *ngIf="!isScannerActive && scanError" class="ion-margin-top error-message">
+  <strong>Error:</strong> {{ scanError }}
+</div>
 </ion-content>

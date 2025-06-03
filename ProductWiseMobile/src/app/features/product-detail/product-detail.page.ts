@@ -324,13 +324,30 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
     const loading = await this.loadingCtrl.create({ message: 'Submitting review...' });
     await loading.present();
 
-    const reviewData = { rating, comment };
+    const reviewData = { rating, comment }; // The user ID is typically added by the backend from the auth token
 
-    this.apiService.post(`/products/${this.product._id}/reviews`, reviewData).subscribe({
-      next: async (newReview) => {
+    // Ensure the POST request expects a Review object in response
+    this.apiService.post<Review>(`/products/${this.product._id}/reviews`, reviewData).subscribe({
+      next: async (newReviewFromBackend: Review) => { // This is what the backend returns
         this.presentToast('Review submitted successfully!', 'success');
-        // Add to list optimistically or reload reviews
-        this.reviews.unshift(newReview); // Add to top
+
+        // Create a new review object for UI display, ensuring the user field is populated
+        // with the current user's details.
+        const reviewForDisplay: Review = {
+          ...newReviewFromBackend, // Spread all properties from the backend response (like _id, rating, comment, createdAt)
+          user: { // Explicitly set the user object with details from the logged-in user
+            _id: this.currentUser!._id,
+            username: this.currentUser!.username, // Make sure 'username' is available on your User model
+            firstName: this.currentUser!.firstName, // Ensure these are on your User model
+            lastName: this.currentUser!.lastName,   // Ensure these are on your User model
+            // Map any other fields that your ReviewerInfo and getReviewerDisplayName might use
+          }
+        };
+        console.log('Review from backend:', JSON.stringify(newReviewFromBackend, null, 2));
+        console.log('Review for display (optimistic update):', JSON.stringify(reviewForDisplay, null, 2));
+
+
+        this.reviews.unshift(reviewForDisplay); // Add the correctly structured review to the top
         this.checkIfUserCanReview(); // Update review status
         this.isLoadingSubmission = false;
         await loading.dismiss();

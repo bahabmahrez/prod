@@ -15,12 +15,6 @@ export const PUBLIC_ROUTES: Routes = [
         loadComponent: () => import('./landing-page/landing-page.component').then(c => c.LandingPageComponent),
         title: 'Welcome to ProductWise'
       },
-      // Example: if you had an /about page
-      // {
-      //   path: 'about',
-      //   loadComponent: () => import('./about-page/about-page.component').then(c => c.AboutPageComponent),
-      //   title: 'About ProductWise'
-      // }
     ]
   }
 ];

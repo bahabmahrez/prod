@@ -43,7 +43,6 @@ import { User } from '../../../../core/models/user.model';
     MatInputModule, MatButtonModule, MatIconModule, MatSelectModule, MatCheckboxModule,
     MatProgressSpinnerModule, MatDividerModule, MatListModule, MatTooltipModule,
     MatDatepickerModule, MatNativeDateModule, // <-- ADDED
-    CurrencyPipe, DatePipe
   ],
   templateUrl: './admin-product-form.component.html',
   styleUrls: ['./admin-product-form.component.scss']
@@ -173,7 +172,10 @@ export class AdminProductFormComponent implements OnInit {
     return this.fb.group({ url: [url, Validators.required], caption: [caption] });
   }
   addImage(): void { this.images.push(this.createImageGroup()); }
+
   removeImage(index: number): void { this.images.removeAt(index); }
+  onImageError(event: Event, index: number): void {
+    console.warn(`Image at index ${index} failed to load:`, (event.target as HTMLImageElement).src);}
 
   get composition(): FormArray { return this.productForm.get('composition') as FormArray; }
   createCompositionGroup(material = '', percentage?: number | null): FormGroup {
