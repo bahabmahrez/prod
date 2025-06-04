@@ -15,22 +15,16 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatDatepickerModule } from '@angular/material/datepicker'; // FOR DPP
-import { MatNativeDateModule } from '@angular/material/core';      // FOR DPP
-// RxJS
-import { Observable, of } from 'rxjs';
+import { MatDatepickerModule } from '@angular/material/datepicker';  
+import { MatNativeDateModule } from '@angular/material/core';      
+ import { Observable, of } from 'rxjs';
 import { finalize, catchError, tap } from 'rxjs/operators';
-// Core Services & Models
-import { ProductService } from '../../../../core/services/product.service';
+ import { ProductService } from '../../../../core/services/product.service';
 import { CategoryService, Category } from '../../../../core/services/category.service';
 import {
   Product,
-  ProductFormData, // This might need dppInformation too for consistency if admin can edit everything
-  ProductImage,
-  ProductComposition,
-  ProductPrice,
-  DPPInformation, // <-- IMPORT
-  EnvironmentalCertification // <-- IMPORT
+ 
+  EnvironmentalCertification  
 } from '../../../../core/models/product.model';
 import { Manufacturer } from '../../../../core/models/manufacturer.model';
 import { User } from '../../../../core/models/user.model';
@@ -90,9 +84,7 @@ export class AdminProductFormComponent implements OnInit {
       isActive: [true],
       images: this.fb.array([]),
       composition: this.fb.array([]),
-      // certifications: this.fb.array([]) // <<--- REMOVED OLD CERTIFICATIONS
-
-      // --- NEW DPP Information FormGroup FOR ADMIN ---
+  
       dppInformation: this.fb.group({
         carbonFootprint: this.fb.group({
           value: [null, [Validators.min(0)]],
@@ -108,7 +100,7 @@ export class AdminProductFormComponent implements OnInit {
         recyclabilityInformation: [''],
         renewableEnergyUsagePercentage: [null, [Validators.min(0), Validators.max(100)]],
         environmentalCertifications: this.fb.array([]),
-        dppComplianceDocumentLink: ['', /* Validators.pattern('https?://.+') */]
+        dppComplianceDocumentLink: ['', ]
       })
     });
   }
@@ -146,14 +138,9 @@ export class AdminProductFormComponent implements OnInit {
           if (product.composition?.length) {
             product.composition.forEach(comp => this.composition.push(this.createCompositionGroup(comp.material, comp.percentage)));
           }
-          // this.certifications.clear(); // <<--- REMOVED OLD CERTIFICATIONS
-          // if (product.certifications?.length) {
-          // product.certifications.forEach(cert => this.certifications.push(this.createCertificationControl(cert)));
-          // }
-
-          // Patch DPP Information for Admin
+ 
           if (product.dppInformation) {
-            this.dppInformationGroup.patchValue(product.dppInformation); // Patch direct fields
+            this.dppInformationGroup.patchValue(product.dppInformation);  
 
             this.environmentalCertifications.clear(); // Clear array first
             if (product.dppInformation.environmentalCertifications?.length) {
@@ -166,8 +153,7 @@ export class AdminProductFormComponent implements OnInit {
       });
   }
 
-  // --- FormArray Getters and Methods (Images, Composition - no change) ---
-  get images(): FormArray { return this.productForm.get('images') as FormArray; }
+   get images(): FormArray { return this.productForm.get('images') as FormArray; }
   createImageGroup(url = '', caption = ''): FormGroup {
     return this.fb.group({ url: [url, Validators.required], caption: [caption] });
   }
@@ -184,9 +170,7 @@ export class AdminProductFormComponent implements OnInit {
   addComposition(): void { this.composition.push(this.createCompositionGroup()); }
   removeComposition(index: number): void { this.composition.removeAt(index); }
 
-  // --- REMOVED OLD Certifications ---
-
-  // --- NEW Environmental Certifications FormArray (within dppInformation) ---
+ 
   get dppInformationGroup(): FormGroup {
     return this.productForm.get('dppInformation') as FormGroup;
   }
@@ -208,8 +192,7 @@ export class AdminProductFormComponent implements OnInit {
   removeEnvironmentalCertification(index: number): void {
     this.environmentalCertifications.removeAt(index);
   }
-  // --- End NEW Environmental Certifications ---
-
+ 
   onSubmit(): void {
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
@@ -219,10 +202,9 @@ export class AdminProductFormComponent implements OnInit {
     if (!this.productId) return;
 
     this.isSaving = true;
-    const formValue = this.productForm.getRawValue(); // Use getRawValue
+    const formValue = this.productForm.getRawValue();   
 
-    // Construct payload. Admin can update all fields including DPP.
-    const productData: Partial<Product> = { // Use Partial<Product> for updates
+     const productData: Partial<Product> = {  
       name: formValue.name,
       description: formValue.description,
       category: formValue.categoryId,
@@ -232,19 +214,17 @@ export class AdminProductFormComponent implements OnInit {
       isActive: formValue.isActive,
       images: formValue.images,
       composition: formValue.composition,
-      // Old certifications removed
-      dppInformation: formValue.dppInformation // Include the dppInformation object
+       dppInformation: formValue.dppInformation  
     };
 
-    // Convert validUntil dates for environmentalCertifications
-    if (productData.dppInformation?.environmentalCertifications) {
+     if (productData.dppInformation?.environmentalCertifications) {
       productData.dppInformation.environmentalCertifications = productData.dppInformation.environmentalCertifications.map(cert => ({
           ...cert,
           validUntil: cert.validUntil ? new Date(cert.validUntil).toISOString() : undefined
       }));
     }
 
-    this.productService.updateProduct(this.productId, productData) // Send Partial<Product>
+    this.productService.updateProduct(this.productId, productData)  
       .pipe(finalize(() => this.isSaving = false))
       .subscribe({
         next: (savedProduct) => {
@@ -258,18 +238,17 @@ export class AdminProductFormComponent implements OnInit {
   }
 
   goBack(): void { this.location.back(); }
-  get pf() { return this.productForm.controls; } // Keep for existing template parts
-  get priceCtrl() { return this.productForm.get('price') as FormGroup; } // Keep for existing template parts
+  get pf() { return this.productForm.controls; }  
+  get priceCtrl() { return this.productForm.get('price') as FormGroup; }  
 
-  // Type guards for template
+ 
   public isManufacturerObject(item: string | Manufacturer | undefined | null): item is Manufacturer {
     return typeof item === 'object' && item !== null && 'companyName' in item;
   }
   public isUserObject(item: string | User | undefined | null): item is User {
     return typeof item === 'object' && item !== null && ('email' in item || 'username' in item);
   }
-  // getFormErrors helper (no changes)
-  getFormErrors(formGroup: FormGroup): any { /* ... your existing function ... */
+   getFormErrors(formGroup: FormGroup): any {  
     const errors: any = {};
     Object.keys(formGroup.controls).forEach(key => {
       const controlErrors = formGroup.get(key)?.errors;
