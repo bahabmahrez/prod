@@ -1,15 +1,14 @@
-// src/app/core/services/product.service.ts
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs'; // map is not directly used here from 'rxjs' but from 'rxjs/operators' if needed
+import { Observable } from 'rxjs';
 import { HttpParams } from '@angular/common/http';
 import { ApiService } from './api.service';
-import { Product, ProductFormData, ProductPrice } from '../models/product.model'; // Added ProductPrice
+import { Product, ProductFormData, ProductPrice } from '../models/product.model';
 import { AuthService } from './auth.service';
 
 export interface ProductListResponse {
   products: Product[];
   page: number;
-  pages: number; // This is 'pages' from backend
+  pages: number;
   count: number;
 }
 
@@ -22,17 +21,15 @@ export class ProductService {
 
   constructor() { }
 
-  // Get products for the current logged-in manufacturer
   getManufacturerProducts(
     page: number = 1,
-    pageSize: number = 10, // Changed from limit to pageSize
-    sortBy: string = 'createdAt_desc', // Expect combined sort string e.g. 'name_asc'
+    pageSize: number = 10,
+    sortBy: string = 'createdAt_desc',
     filters: { keyword?: string; isActive?: boolean } = {}
   ): Observable<ProductListResponse> {
     const currentUser = this.authService.getCurrentUserValue();
     if (!currentUser || !currentUser.manufacturerDetails) {
-      // Consider returning an empty observable or a specific error observable
-      // throw new Error('Manufacturer details not available for fetching products.'); // Can break subscribers
+
       return new Observable(observer => observer.error('Manufacturer details not available.'));
     }
     const manufacturerId = currentUser.manufacturerDetails._id;
@@ -40,7 +37,7 @@ export class ProductService {
     let params = new HttpParams()
       .set('manufacturer', manufacturerId)
       .set('page', page.toString())
-      .set('pageSize', pageSize.toString()); // Changed from limit to pageSize
+      .set('pageSize', pageSize.toString());
 
     if (sortBy) {
       params = params.set('sortBy', sortBy);
@@ -55,16 +52,15 @@ export class ProductService {
     return this.apiService.get<ProductListResponse>('/products', params);
   }
 
-  // Get all products (e.g., for an Admin view)
   getAllProducts(
     page: number = 1,
-    pageSize: number = 10, // Changed from limit to pageSize
-    sortBy: string = 'createdAt_desc', // Expect combined sort string
+    pageSize: number = 10,
+    sortBy: string = 'createdAt_desc',
     filters: { keyword?: string; category?: string; manufacturer?: string; isActive?: boolean; minPrice?: number; maxPrice?: number } = {}
   ): Observable<ProductListResponse> {
     let params = new HttpParams()
       .set('page', page.toString())
-      .set('pageSize', pageSize.toString()); // Changed from limit to pageSize
+      .set('pageSize', pageSize.toString());
 
     if (sortBy) {
       params = params.set('sortBy', sortBy);
@@ -75,7 +71,6 @@ export class ProductService {
     if (typeof filters.isActive === 'boolean') params = params.set('isActive', filters.isActive.toString());
     if (typeof filters.minPrice === 'number') params = params.set('minPrice', filters.minPrice.toString());
     if (typeof filters.maxPrice === 'number') params = params.set('maxPrice', filters.maxPrice.toString());
-    // Add minRating if your backend supports it
 
     return this.apiService.get<ProductListResponse>('/products', params);
   }
@@ -86,12 +81,10 @@ export class ProductService {
   }
 
   createProduct(productData: ProductFormData): Observable<Product> {
-    // Ensure productData includes price: { amount, currency } if applicable
     return this.apiService.post<Product>('/products', productData);
   }
 
   updateProduct(productId: string, productData: Partial<ProductFormData>): Observable<Product> {
-    // Ensure productData structure for price is { amount, currency } if being updated
     return this.apiService.put<Product>(`/products/${productId}`, productData);
   }
 

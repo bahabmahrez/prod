@@ -1,4 +1,3 @@
-// src/app/core/models/product.model.ts
 import { Category } from './category.model';
 import { Manufacturer } from './manufacturer.model';
 
@@ -17,13 +16,12 @@ export interface ProductPrice {
   currency?: string;
 }
 
-// --- NEW DPP Interfaces ---
 export interface EnvironmentalCertification {
-  _id?: string; // Mongoose might add this, not strictly needed for form unless updating individual certs
-  name: string; // Changed from optional to required for form usability
-  issuer: string; // Changed from optional to required
+  _id?: string;
+  name: string;
+  issuer: string; 
   certId?: string;
-  validUntil?: Date | string; // Use string for form, convert to Date if needed
+  validUntil?: Date | string;
   linkToCert?: string;
 }
 

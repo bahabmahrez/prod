@@ -1,4 +1,3 @@
-// src/app/core/models/user.model.ts
 export interface User {
   _id: string;
   firstName: string;
@@ -9,5 +8,4 @@ export interface User {
   isActive?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
-  // Add other user fields from your backend User model if needed for frontend logic
 }

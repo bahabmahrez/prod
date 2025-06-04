@@ -46,7 +46,6 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 export class CategoryListComponent implements OnInit, AfterViewInit {
   private categoryService = inject(CategoryService);
   private router = inject(Router);
-  // private toastr = inject(ToastrService);
 
   displayedColumns: string[] = ['name', 'description', 'isActive', 'createdAt', 'actions'];
   dataSource = new MatTableDataSource<Category>([]);
@@ -65,7 +64,6 @@ export class CategoryListComponent implements OnInit, AfterViewInit {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
 
-    // Custom filter predicate for MatTableDataSource
     this.dataSource.filterPredicate = (data: Category, filter: string) => {
       const searchTerms = filter.trim().toLowerCase().split(' ');
       const dataStr = (data.name + (data.description || '')).toLowerCase();
@@ -75,15 +73,14 @@ export class CategoryListComponent implements OnInit, AfterViewInit {
 
   loadCategories(): void {
     this.isLoading = true;
-    this.categoryService.getAllCategoriesForAdminList() // Fetches all (active and inactive)
+    this.categoryService.getAllCategoriesForAdminList() 
       .pipe(
         tap(categories => {
           this.dataSource.data = categories;
         }),
         catchError(err => {
           console.error('Error loading categories', err);
-          // this.toastr.error('Failed to load categories.', 'Error');
-          this.dataSource.data = []; // Clear data on error
+          this.dataSource.data = []; 
           return of([]);
         }),
         finalize(() => this.isLoading = false)
@@ -107,30 +104,24 @@ export class CategoryListComponent implements OnInit, AfterViewInit {
     if (!confirm(`Are you sure you want to ${action} category "${category.name}"?`)) {
       return;
     }
-    // For optimistic UI update, you can change status locally first, then revert on error
     const originalStatus = category.isActive;
-    // category.isActive = !category.isActive; // Optimistic update for UI feel
 
     this.categoryService.toggleCategoryStatus(category._id, originalStatus!) // Pass originalStatus
       .subscribe({
         next: (updatedCategory) => {
-          // this.toastr.success(`Category "${updatedCategory.name}" ${action}d.`, 'Success');
           console.log(`Category "${updatedCategory.name}" ${action}d.`);
-          // Find and update the category in the dataSource for immediate UI update
           const index = this.dataSource.data.findIndex(c => c._id === updatedCategory._id);
           if (index > -1) {
             const updatedData = [...this.dataSource.data];
             updatedData[index] = updatedCategory;
             this.dataSource.data = updatedData;
           } else {
-            this.loadCategories(); // Fallback to reload if not found (should not happen)
+            this.loadCategories();
           }
         },
         error: (err) => {
           console.error(`Error ${action}ing category`, err);
-          // category.isActive = originalStatus; // Revert optimistic update on error
-          // this.toastr.error(err.error?.message || `Failed to ${action} category.`, 'Error');
-          this.loadCategories(); // Reload to get consistent state
+          this.loadCategories(); 
         }
       });
   }

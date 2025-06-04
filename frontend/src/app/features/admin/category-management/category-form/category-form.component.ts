@@ -8,10 +8,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatCheckboxModule } from '@angular/material/checkbox'; // For isActive
+import { MatCheckboxModule } from '@angular/material/checkbox';  
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-// import { ToastrService } from 'ngx-toastr';
-import { Observable, of } from 'rxjs';
+ import { Observable, of } from 'rxjs';
 import { finalize, catchError, tap } from 'rxjs/operators';
 
 import { CategoryService, Category } from '../../../../core/services/category.service';
@@ -38,22 +37,21 @@ export class CategoryFormComponent implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private categoryService = inject(CategoryService);
-  private location = inject(Location); // For "Back" button functionality
-  // private toastr = inject(ToastrService);
+  private location = inject(Location); 
 
   categoryForm!: FormGroup;
   isEditMode = false;
   categoryId: string | null = null;
-  isLoading = false; // For initial data loading in edit mode
+  isLoading = false; 
   isSaving = false;
 
   pageTitle = 'Add New Category';
-  currentCategoryName: string | null = null; // For edit mode subtitle
+  currentCategoryName: string | null = null;
 
   constructor() { }
 
   ngOnInit(): void {
-    this.categoryId = this.route.snapshot.paramMap.get('id'); // Use paramMap for safety
+    this.categoryId = this.route.snapshot.paramMap.get('id');
     const mode = this.route.snapshot.data['mode'];
     this.isEditMode = mode === 'edit' && !!this.categoryId;
 
@@ -70,7 +68,6 @@ export class CategoryFormComponent implements OnInit {
           finalize(() => this.isLoading = false),
           catchError(err => {
             console.error("Error loading category for edit", err);
-            // this.toastr.error("Failed to load category details.", "Error");
             this.router.navigate(['/admin/categories']);
             return of(null);
           })
@@ -88,14 +85,13 @@ export class CategoryFormComponent implements OnInit {
     this.categoryForm = this.fb.group({
       name: ['', Validators.required],
       description: [''],
-      isActive: [true] // Default to active for new categories
+      isActive: [true] 
     });
   }
 
   onSubmit(): void {
     if (this.categoryForm.invalid) {
       this.categoryForm.markAllAsTouched();
-      // this.toastr.error('Please fill all required fields correctly.', 'Validation Error');
       console.error("Form is invalid", this.categoryForm.value);
       return;
     }
@@ -114,13 +110,11 @@ export class CategoryFormComponent implements OnInit {
       finalize(() => this.isSaving = false)
     ).subscribe({
       next: (savedCategory) => {
-        // this.toastr.success(`Category ${this.isEditMode ? 'updated' : 'created'} successfully!`, 'Success');
         console.log(`Category ${this.isEditMode ? 'updated' : 'created'}`, savedCategory);
         this.router.navigate(['/admin/categories']);
       },
       error: (err) => {
         console.error('Failed to save category', err);
-        // this.toastr.error(err.error?.message || 'Failed to save category.', 'Save Error');
       }
     });
   }
@@ -129,6 +123,5 @@ export class CategoryFormComponent implements OnInit {
     this.location.back();
   }
 
-  // Getter for easy access to form controls in the template
   get cf() { return this.categoryForm.controls; }
 }

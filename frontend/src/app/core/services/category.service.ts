@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { catchError, tap, shareReplay } from 'rxjs/operators';
 import { ApiService } from './api.service';
-import { HttpParams } from '@angular/common/http'; // Import HttpParams
+import { HttpParams } from '@angular/common/http'; 
 
 export interface Category {
   _id: string;
@@ -13,10 +13,9 @@ export interface Category {
   updatedAt?: Date;
 }
 
-// For paginated response from backend if you implement server-side pagination for categories
 export interface CategoryListResponse {
   categories: Category[];
-  totalCount: number; // Or count, page, pages depending on backend
+  totalCount: number; 
 }
 
 
@@ -30,11 +29,10 @@ export class CategoryService {
   constructor() { }
 
   getActiveCategories(): Observable<Category[]> {
-    // ... (this method is fine for dropdowns) ...
     if (this.categoriesCache$) {
      return this.categoriesCache$;
    }
-   this.categoriesCache$ = this.apiService.get<Category[]>('/categories', new HttpParams().set('isActive', 'true')) // Assuming backend can filter by isActive
+   this.categoriesCache$ = this.apiService.get<Category[]>('/categories', new HttpParams().set('isActive', 'true')) 
      .pipe(
        tap(() => console.log('Fetched active categories for dropdown.')),
        shareReplay(1),
@@ -47,10 +45,6 @@ export class CategoryService {
    return this.categoriesCache$;
   }
 
-  // --- Admin CRUD Methods ---
-
-  // Get ALL categories for Admin List (both active and inactive)
-  // Client-side pagination/sorting/filtering will be applied to this full list.
   getAllCategoriesForAdminList(): Observable<Category[]> {
   return this.apiService.get<Category[]>('/categories', new HttpParams().set('forAdminList', 'true'));
 }
@@ -60,7 +54,7 @@ export class CategoryService {
   }
 
   createCategory(categoryData: { name: string; description?: string; isActive?: boolean }): Observable<Category> {
-    this.clearCache(); // Invalidate active categories cache
+    this.clearCache(); 
     return this.apiService.post<Category>('/categories', categoryData);
   }
 
@@ -69,7 +63,6 @@ export class CategoryService {
     return this.apiService.put<Category>(`/categories/${id}`, categoryData);
   }
 
-  // This method is essentially an update for isActive status
   toggleCategoryStatus(id: string, currentStatus: boolean): Observable<Category> {
     this.clearCache();
     return this.apiService.put<Category>(`/categories/${id}`, { isActive: !currentStatus });

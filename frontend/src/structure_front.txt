@@ -1,0 +1,237 @@
+Folder PATH listing
+Volume serial number is 1EDA-418B
+C:.
+³   index.html
+³   main.ts
+³   structure_front.txt
+³   styles.scss
+³   
+ÃÄÄÄapp
+³   ³   app.component.html
+³   ³   app.component.scss
+³   ³   app.component.spec.ts
+³   ³   app.component.ts
+³   ³   app.config.ts
+³   ³   app.routes.ts
+³   ³   
+³   ÃÄÄÄcore
+³   ³   ÃÄÄÄguards
+³   ³   ³       auth.guard.ts
+³   ³   ³       manufacturer-status.guard.ts
+³   ³   ³       role.guard.ts
+³   ³   ³       
+³   ³   ÃÄÄÄinterceptors
+³   ³   ³       auth-token.interceptor.ts
+³   ³   ³       error.interceptor.ts
+³   ³   ³       
+³   ³   ÃÄÄÄmodels
+³   ³   ³       category.model.ts
+³   ³   ³       manufacturer.model.ts
+³   ³   ³       product.model.ts
+³   ³   ³       review.model.ts
+³   ³   ³       user.model.ts
+³   ³   ³       
+³   ³   ÀÄÄÄservices
+³   ³           admin.service.ts
+³   ³           api.service.ts
+³   ³           auth.service.ts
+³   ³           category.service.ts
+³   ³           product.service.ts
+³   ³           
+³   ÃÄÄÄfeatures
+³   ³   ÃÄÄÄadmin
+³   ³   ³   ³   admin.routes.ts
+³   ³   ³   ³   
+³   ³   ³   ÃÄÄÄcategory-management
+³   ³   ³   ³   ÃÄÄÄcategory-form
+³   ³   ³   ³   ³       category-form.component.html
+³   ³   ³   ³   ³       category-form.component.scss
+³   ³   ³   ³   ³       category-form.component.spec.ts
+³   ³   ³   ³   ³       category-form.component.ts
+³   ³   ³   ³   ³       
+³   ³   ³   ³   ÀÄÄÄcategory-list
+³   ³   ³   ³           category-list.component.html
+³   ³   ³   ³           category-list.component.scss
+³   ³   ³   ³           category-list.component.spec.ts
+³   ³   ³   ³           category-list.component.ts
+³   ³   ³   ³           
+³   ³   ³   ÃÄÄÄdashboard
+³   ³   ³   ³       dashboard.component.html
+³   ³   ³   ³       dashboard.component.scss
+³   ³   ³   ³       dashboard.component.spec.ts
+³   ³   ³   ³       dashboard.component.ts
+³   ³   ³   ³       
+³   ³   ³   ÃÄÄÄmanufacturer-verification
+³   ³   ³   ³   ÃÄÄÄmanufacturer-verification-detail
+³   ³   ³   ³   ³       manufacturer-verification-detail.component.html
+³   ³   ³   ³   ³       manufacturer-verification-detail.component.scss
+³   ³   ³   ³   ³       manufacturer-verification-detail.component.spec.ts
+³   ³   ³   ³   ³       manufacturer-verification-detail.component.ts
+³   ³   ³   ³   ³       
+³   ³   ³   ³   ÀÄÄÄmanufacturer-verification-list
+³   ³   ³   ³           manufacturer-verification-list.component.html
+³   ³   ³   ³           manufacturer-verification-list.component.scss
+³   ³   ³   ³           manufacturer-verification-list.component.spec.ts
+³   ³   ³   ³           manufacturer-verification-list.component.ts
+³   ³   ³   ³           
+³   ³   ³   ÃÄÄÄnotification-center
+³   ³   ³   ³   ÀÄÄÄnotification-list
+³   ³   ³   ³           notification-list.component.html
+³   ³   ³   ³           notification-list.component.scss
+³   ³   ³   ³           notification-list.component.spec.ts
+³   ³   ³   ³           notification-list.component.ts
+³   ³   ³   ³           
+³   ³   ³   ÃÄÄÄproduct-management
+³   ³   ³   ³   ÃÄÄÄadmin-product-form
+³   ³   ³   ³   ³       admin-product-form.component.html
+³   ³   ³   ³   ³       admin-product-form.component.scss
+³   ³   ³   ³   ³       admin-product-form.component.spec.ts
+³   ³   ³   ³   ³       admin-product-form.component.ts
+³   ³   ³   ³   ³       
+³   ³   ³   ³   ÀÄÄÄadmin-product-list
+³   ³   ³   ³           admin-product-list.component.html
+³   ³   ³   ³           admin-product-list.component.scss
+³   ³   ³   ³           admin-product-list.component.spec.ts
+³   ³   ³   ³           admin-product-list.component.ts
+³   ³   ³   ³           
+³   ³   ³   ÀÄÄÄuser-management
+³   ³   ³       ÃÄÄÄuser-form
+³   ³   ³       ³       user-form.component.html
+³   ³   ³       ³       user-form.component.scss
+³   ³   ³       ³       user-form.component.spec.ts
+³   ³   ³       ³       user-form.component.ts
+³   ³   ³       ³       
+³   ³   ³       ÀÄÄÄuser-list
+³   ³   ³               user-list.component.html
+³   ³   ³               user-list.component.scss
+³   ³   ³               user-list.component.spec.ts
+³   ³   ³               user-list.component.ts
+³   ³   ³               
+³   ³   ÃÄÄÄauth
+³   ³   ³   ³   auth-layout.scss
+³   ³   ³   ³   auth.routes.ts
+³   ³   ³   ³   
+³   ³   ³   ÃÄÄÄlogin
+³   ³   ³   ³       login.component.html
+³   ³   ³   ³       login.component.scss
+³   ³   ³   ³       login.component.spec.ts
+³   ³   ³   ³       login.component.ts
+³   ³   ³   ³       
+³   ³   ³   ÃÄÄÄregister
+³   ³   ³   ³       register.component.html
+³   ³   ³   ³       register.component.scss
+³   ³   ³   ³       register.component.spec.ts
+³   ³   ³   ³       register.component.ts
+³   ³   ³   ³       
+³   ³   ³   ÃÄÄÄrequest-password-reset
+³   ³   ³   ³       request-password-reset.component.html
+³   ³   ³   ³       request-password-reset.component.scss
+³   ³   ³   ³       request-password-reset.component.spec.ts
+³   ³   ³   ³       request-password-reset.component.ts
+³   ³   ³   ³       
+³   ³   ³   ÀÄÄÄreset-password
+³   ³   ³           reset-password.component.html
+³   ³   ³           reset-password.component.scss
+³   ³   ³           reset-password.component.spec.ts
+³   ³   ³           reset-password.component.ts
+³   ³   ³           
+³   ³   ÃÄÄÄmanufacturer
+³   ³   ³   ³   manufacturer.routes.ts
+³   ³   ³   ³   
+³   ³   ³   ÃÄÄÄapplication-pending-page
+³   ³   ³   ³       application-pending-page.component.html
+³   ³   ³   ³       application-pending-page.component.scss
+³   ³   ³   ³       application-pending-page.component.spec.ts
+³   ³   ³   ³       application-pending-page.component.ts
+³   ³   ³   ³       
+³   ³   ³   ÃÄÄÄapplication-resubmit-page
+³   ³   ³   ³       application-resubmit-page.component.html
+³   ³   ³   ³       application-resubmit-page.component.scss
+³   ³   ³   ³       application-resubmit-page.component.spec.ts
+³   ³   ³   ³       application-resubmit-page.component.ts
+³   ³   ³   ³       
+³   ³   ³   ÃÄÄÄdashboard
+³   ³   ³   ³       dashboard.component.html
+³   ³   ³   ³       dashboard.component.scss
+³   ³   ³   ³       dashboard.component.spec.ts
+³   ³   ³   ³       dashboard.component.ts
+³   ³   ³   ³       
+³   ³   ³   ÃÄÄÄproduct-management
+³   ³   ³   ³   ³   product-manufacturer.routes.ts
+³   ³   ³   ³   ³   
+³   ³   ³   ³   ÃÄÄÄproduct-form
+³   ³   ³   ³   ³       product-form.component.html
+³   ³   ³   ³   ³       product-form.component.scss
+³   ³   ³   ³   ³       product-form.component.spec.ts
+³   ³   ³   ³   ³       product-form.component.ts
+³   ³   ³   ³   ³       
+³   ³   ³   ³   ÀÄÄÄproduct-list
+³   ³   ³   ³           product-list.component.html
+³   ³   ³   ³           product-list.component.scss
+³   ³   ³   ³           product-list.component.spec.ts
+³   ³   ³   ³           product-list.component.ts
+³   ³   ³   ³           
+³   ³   ³   ÀÄÄÄprofile-management
+³   ³   ³           profile.component.html
+³   ³   ³           profile.component.scss
+³   ³   ³           profile.component.spec.ts
+³   ³   ³           profile.component.ts
+³   ³   ³           
+³   ³   ÀÄÄÄpublic
+³   ³       ³   public.routes.ts
+³   ³       ³   
+³   ³       ÀÄÄÄlanding-page
+³   ³               landing-page.component.html
+³   ³               landing-page.component.scss
+³   ³               landing-page.component.spec.ts
+³   ³               landing-page.component.ts
+³   ³               
+³   ÃÄÄÄlayouts
+³   ³   ÃÄÄÄadmin-layout
+³   ³   ³       admin-layout.component.html
+³   ³   ³       admin-layout.component.scss
+³   ³   ³       admin-layout.component.spec.ts
+³   ³   ³       admin-layout.component.ts
+³   ³   ³       
+³   ³   ÃÄÄÄmanufacturer-layout
+³   ³   ³       manufacturer-layout.component.html
+³   ³   ³       manufacturer-layout.component.scss
+³   ³   ³       manufacturer-layout.component.spec.ts
+³   ³   ³       manufacturer-layout.component.ts
+³   ³   ³       
+³   ³   ÀÄÄÄpublic-layout
+³   ³           public-layout.component.html
+³   ³           public-layout.component.scss
+³   ³           public-layout.component.spec.ts
+³   ³           public-layout.component.ts
+³   ³           
+³   ÀÄÄÄshared
+³       ÃÄÄÄcomponents
+³       ³   ÃÄÄÄnot-found
+³       ³   ³       not-found.component.html
+³       ³   ³       not-found.component.scss
+³       ³   ³       not-found.component.spec.ts
+³       ³   ³       not-found.component.ts
+³       ³   ³       
+³       ³   ÀÄÄÄplaceholder
+³       ³           placeholder.component.html
+³       ³           placeholder.component.scss
+³       ³           placeholder.component.spec.ts
+³       ³           placeholder.component.ts
+³       ³           
+³       ÃÄÄÄdirectives
+³       ÃÄÄÄpipes
+³       ³       replace-underscore.pipe.ts
+³       ³       
+³       ÀÄÄÄutils
+ÃÄÄÄassets
+³   ÀÄÄÄimages
+³           bg_auth.webp
+³           Generated Image June 03, 2025 - 8_44AM.jpeg
+³           hero_image.jpg
+³           placeholder-hero.svg
+³           
+ÀÄÄÄenvironments
+        environment.prod.ts
+        environment.ts
+        

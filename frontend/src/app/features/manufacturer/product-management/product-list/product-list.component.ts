@@ -78,18 +78,11 @@ export class ProductListComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit(): void {
     if (this.sort && this.paginator) {
-      // Delay these assignments to the next JavaScript microtask queue
-      // This allows the current change detection cycle to complete fully.
-      Promise.resolve().then(() => { // Or setTimeout(() => { ... }, 0);
+     
+      Promise.resolve().then(() => { 
         this.sort.active = this.currentSortColumn;
         this.sort.direction = this.currentSortDirection;
         this.dataSource.sort = this.sort; // Important to link after setting active/direction
-
-        // It's generally better to trigger an explicit sort event if MatSort supports it,
-        // or let MatTableDataSource handle the initial sort when dataSource.sort is set.
-        // However, if the above still gives issues, you might need to manually
-        // tell Angular that changes have occurred after this asynchronous operation.
-        // this.cdRef.detectChanges(); // Use with caution, only if necessary
       });
 
 
@@ -124,9 +117,6 @@ export class ProductListComponent implements OnInit, AfterViewInit {
       this.currentPage + 1,
       this.pageSize,
       sortBy
-      // To show ALL products (active and inactive) for the manufacturer,
-      // ensure getManufacturerProducts in ProductService sends { isActive: 'all' } or no isActive filter.
-      // Example: { isActive: 'all' } // If your service supports it
     ).pipe(
       tap(response => {
         this.dataSource.data = response.products.map(p => ({
@@ -171,16 +161,6 @@ export class ProductListComponent implements OnInit, AfterViewInit {
           console.log(`Product "${product.name}" ${action}d.`);
           // Refresh the list to show the updated status
           this.loadProducts();
-          // OR, for a more responsive UI, update the item in the dataSource directly:
-          // const index = this.dataSource.data.findIndex(p => p._id === updatedProduct._id);
-          // if (index > -1) {
-          //   const newData = [...this.dataSource.data];
-          //   newData[index] = {
-          //     ...newData[index], // Keep other potentially populated fields like categoryName
-          //     isActive: updatedProduct.isActive // Update isActive from the response
-          //   };
-          //   this.dataSource.data = newData;
-          // }
         },
         error: (err) => {
           console.error(`Error ${action}ing product`, err);

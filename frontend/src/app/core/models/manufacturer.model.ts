@@ -1,4 +1,3 @@
-// src/app/core/models/manufacturer.model.ts
 import { User } from './user.model';
 
 export interface CompanyAddress {
@@ -19,7 +18,7 @@ export interface ManufacturerDocument {
 
 export interface Manufacturer {
   _id: string;
-  userAccount: string | User; // Can be ID or populated User object
+  userAccount: string | User; 
   companyName: string;
   companyAddress: CompanyAddress;
   companyEmail?: string;

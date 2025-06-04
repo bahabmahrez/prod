@@ -1,11 +1,10 @@
-// src/app/core/services/api.service.ts
-import { Injectable } from '@angular/core';
+ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment'; // Check path
+import { environment } from '../../../environments/environment'; 
 
 @Injectable({
-  providedIn: 'root' // This makes the service a singleton available application-wide
+  providedIn: 'root' 
 })
 export class ApiService {
   private readonly apiUrl = environment.apiUrl;
@@ -13,14 +12,9 @@ export class ApiService {
   constructor(private http: HttpClient) {}
 
   private getHeaders(): HttpHeaders {
-    // We will add token retrieval here later for authenticated requests
-    let headers = new HttpHeaders();
+     let headers = new HttpHeaders();
     headers = headers.set('Content-Type', 'application/json');
-    // Example for adding a token, we'll refine this in Auth phase
-    // const token = localStorage.getItem('authToken');
-    // if (token) {
-    //   headers = headers.set('Authorization', `Bearer ${token}`);
-    // }
+
     return headers;
   }
 
@@ -32,16 +26,10 @@ export class ApiService {
     return this.http.post<T>(`${this.apiUrl}${path}`, JSON.stringify(body), { headers: this.getHeaders() });
   }
 
-  // For multipart/form-data (like file uploads)
-  postMultipart<T>(path: string, formData: FormData): Observable<T> {
-    // For multipart, Content-Type is usually set by the browser along with the boundary
-    // So we might not need to explicitly set 'Content-Type': 'multipart/form-data'
-    // but we need to ensure the Authorization token is still passed if required.
+   postMultipart<T>(path: string, formData: FormData): Observable<T> {
+ 
     let headers = new HttpHeaders();
-    // const token = localStorage.getItem('authToken');
-    // if (token) {
-    //  headers = headers.set('Authorization', `Bearer ${token}`);
-    // }
+ 
     return this.http.post<T>(`${this.apiUrl}${path}`, formData, { headers });
   }
 
