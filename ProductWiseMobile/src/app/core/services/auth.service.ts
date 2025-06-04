@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { map, catchError, switchMap, tap, shareReplay } from 'rxjs/operators';
 import { ApiService } from './api.service';
-import { User } from '../models/user.model'; // We'll create this model next
+import { User } from '../models/user.model'; 
 import { Router } from '@angular/router';
-import { Preferences } from '@capacitor/preferences'; // For token storage
+import { Preferences } from '@capacitor/preferences'; 
 
 const TOKEN_KEY = 'auth-token';
-const USER_KEY = 'auth-user'; // To store basic user info if needed
+const USER_KEY = 'auth-user'; 
 
 @Injectable({
   providedIn: 'root'
@@ -22,7 +22,7 @@ export class AuthService {
   private token$: Observable<string | null>;
 
   constructor(private apiService: ApiService, private router: Router) {
-    this.token$ = of(null).pipe( // Placeholder, loadToken will update it
+    this.token$ = of(null).pipe( 
       switchMap(() => Preferences.get({ key: TOKEN_KEY })),
       map(data => data.value),
       shareReplay(1)
@@ -33,19 +33,19 @@ export class AuthService {
   private async loadInitialUser(): Promise<void> {
     const token = await Preferences.get({ key: TOKEN_KEY });
     if (token.value) {
-      // Option 1: Fetch user from stored data (less secure, quick UI update)
-      // const storedUser = await Preferences.get({ key: USER_KEY });
-      // if (storedUser.value) {
-      //   this.currentUserSubject.next(JSON.parse(storedUser.value));
-      //   this.isAuthenticatedSubject.next(true);
-      // } else {
-      //   // Option 2: Or better, re-fetch from /me if token exists but no stored user
-      //   this.populate();
-      // }
+      
+      
+      
+      
+      
+      
+      
+      
+      
 
-      // Best practice: Verify token with /me endpoint
+      
       this.populate().subscribe({
-         error: () => this.logout(false) // If token invalid, logout
+         error: () => this.logout(false) 
       });
 
     } else {
@@ -63,10 +63,10 @@ export class AuthService {
 
   async saveAuthData(token: string, user: User): Promise<void> {
     await Preferences.set({ key: TOKEN_KEY, value: token });
-    await Preferences.set({ key: USER_KEY, value: JSON.stringify(user) }); // Store basic user info
+    await Preferences.set({ key: USER_KEY, value: JSON.stringify(user) }); 
     this.currentUserSubject.next(user);
     this.isAuthenticatedSubject.next(true);
-    this.token$ = of(token).pipe(shareReplay(1)); // Update cached token observable
+    this.token$ = of(token).pipe(shareReplay(1)); 
   }
 
   private purgeAuth(): void {
@@ -74,16 +74,16 @@ export class AuthService {
     Preferences.remove({ key: USER_KEY });
     this.currentUserSubject.next(null);
     this.isAuthenticatedSubject.next(false);
-    this.token$ = of(null).pipe(shareReplay(1)); // Reset token observable
+    this.token$ = of(null).pipe(shareReplay(1)); 
   }
 
   login(credentials: { emailOrUsername: string, password: string }): Observable<User> {
     return this.apiService.post<{ token: string, user: User }>('/auth/login', credentials)
       .pipe(
         map(response => {
-          // The backend login response has a structure like:
-          // { _id, firstName, ..., role, token, manufacturerDetails? }
-          // We need to map this to our User model and save the token.
+          
+          
+          
           const user: User = {
             _id: response._id,
             firstName: response.firstName,
@@ -91,7 +91,7 @@ export class AuthService {
             username: response.username,
             email: response.email,
             role: response.role,
-            // manufacturerDetails: response.manufacturerDetails // If needed
+            
           };
           this.saveAuthData(response.token, user);
           return user;
@@ -103,9 +103,9 @@ export class AuthService {
       );
   }
 
-  // Consumer registration
-  register(userData: any): Observable<User> { // Use a proper model for userData
-    userData.role = 'consumer'; // Ensure role is consumer
+  
+  register(userData: any): Observable<User> { 
+    userData.role = 'consumer'; 
     return this.apiService.post<{ token: string, user: User }>('/auth/register', userData)
       .pipe(
         map(response => {
@@ -128,11 +128,11 @@ export class AuthService {
   }
 
   logout(navigateToLogin: boolean = true): void {
-    // Optional: Call backend /api/auth/logout if it does server-side invalidation
-    // this.apiService.post('/auth/logout', {}).subscribe();
+    
+    
     this.purgeAuth();
     if (navigateToLogin) {
-      this.router.navigate(['/login']); // Adjust if your login route is different
+      this.router.navigate(['/login']); 
     }
   }
 
@@ -164,7 +164,7 @@ export class AuthService {
       .pipe(
         tap(response => {
           console.log('Password reset requested:', response.message);
-          // Mobile apps might use a Toast or an in-app message rather than a persistent message area
+          
         }),
         catchError(err => {
           console.error('Request password reset failed:', err);

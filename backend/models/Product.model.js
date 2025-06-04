@@ -1,14 +1,14 @@
-// models/Product.model.js
+
 const mongoose = require('mongoose');
 
-// Sub-schema for structured environmental certifications
+
 const environmentalCertificationSchema = new mongoose.Schema({
     name: String,
     issuer: String,
     certId: String,
     validUntil: Date,
-    linkToCert: String // URL to the certificate document/page
-}, { _id: false }); // _id: false as we likely don't need to query/update certs by their own _id
+    linkToCert: String
+}, { _id: false });
 
 const productSchema = new mongoose.Schema(
     {
@@ -21,12 +21,12 @@ const productSchema = new mongoose.Schema(
             type: String,
             required: [true, 'Product description is required'],
         },
-        manufacturer: { // Link to Manufacturer
+        manufacturer: {
             type: mongoose.Schema.Types.ObjectId,
             required: true,
             ref: 'Manufacturer',
         },
-        category: { // Link to Category
+        category: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Category',
             required: [true, 'Product category is required'],
@@ -39,43 +39,43 @@ const productSchema = new mongoose.Schema(
             {
                 url: String,
                 caption: String,
-                _id: false // Optional: if you don't need individual _id for images
+                _id: false
             },
         ],
-        qrCodeData: { // Data for QR code, often product._id
+        qrCodeData: {
             type: String,
         },
-        origin: { // Country/region of origin
+        origin: {
             type: String,
             trim: true,
         },
-        composition: [ // Material composition
+        composition: [
             {
                 material: String,
                 percentage: Number,
-                _id: false // Optional: if you don't need individual _id for composition items
+                _id: false
             }
         ],
-        // OLD certifications: [String] field is REMOVED
+
         price: {
             amount: Number,
             currency: String,
         },
-        isActive: { // For product visibility / soft delete
+        isActive: {
             type: Boolean,
             default: true,
         },
 
-        // --- NEW DPP FIELDS (Grouped under dppInformation) ---
+
         dppInformation: {
             carbonFootprint: {
                 value: Number,
-                unit: String, // e.g., "kg CO2eq"
-                assessmentMethod: String, // e.g., "ISO 14067", "GHG Protocol"
+                unit: String,
+                assessmentMethod: String,
             },
             waterUsage: {
                 value: Number,
-                unit: String, // e.g., "Liters"
+                unit: String,
                 assessmentMethod: String,
             },
             recycledContentPercentage: {
@@ -83,22 +83,22 @@ const productSchema = new mongoose.Schema(
                 min: 0,
                 max: 100,
             },
-            recyclabilityInformation: String, // Text description
-            renewableEnergyUsagePercentage: { // In manufacturing
+            recyclabilityInformation: String,
+            renewableEnergyUsagePercentage: {
                 type: Number,
                 min: 0,
                 max: 100,
             },
-            // Using the defined sub-schema for structured certifications
+
             environmentalCertifications: [environmentalCertificationSchema],
-            
-            // Link to the manufacturer-uploaded compliance document (e.g., PDF on Google Drive)
+
+
             dppComplianceDocumentLink: String,
         }
-        // --- END NEW DPP FIELDS ---
+
     },
     {
-        timestamps: true, // Adds createdAt and updatedAt
+        timestamps: true,
     }
 );
 

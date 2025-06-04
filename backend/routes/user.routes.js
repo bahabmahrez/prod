@@ -1,4 +1,4 @@
-// routes/user.routes.js
+
 const express = require('express');
 const {
     updateMyProfile,
@@ -8,13 +8,13 @@ const { protect } = require('../middleware/auth.middleware');
 
 const router = express.Router();
 
-// All routes in this file are for the currently authenticated user, so protect all.
-router.use(protect); // Apply protect middleware to all routes in this file
+
+router.use(protect);
 
 router.route('/me')
-    .put(updateMyProfile); // PUT /api/users/me
+    .put(updateMyProfile);
 
 router.route('/me/reviews')
-    .get(getMyReviews); // GET /api/users/me/reviews
+    .get(getMyReviews);
 
 module.exports = router;

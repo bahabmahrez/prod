@@ -59,7 +59,7 @@ export class RegisterPage implements OnInit {
         await loading.dismiss();
         this.isLoading = false;
         this.presentToast('Registration successful! Please log in.', 'success', 2000);
-        this.router.navigateByUrl('/login'); // Or '/tabs' if auto-login after register
+        this.router.navigateByUrl('/login'); 
       } else {
         await loading.dismiss();
         this.isLoading = false;

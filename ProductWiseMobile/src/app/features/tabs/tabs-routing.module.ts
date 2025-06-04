@@ -8,32 +8,32 @@ const routes: Routes = [
     component: TabsPage, // The component that holds the <ion-tabs> shell
     children: [
       {
-        path: 'scan', // Route for the Scan tab
-        // Points to the module of what was originally Tab1Page
+        path: 'scan', 
+        
         loadChildren: () => import('../scan/scan.module').then(m => m.ScanPageModule)
       },
       {
-        path: 'search', // Route for the Search tab
-        // Points to the module of what was originally Tab2Page
+        path: 'search', 
+        
         loadChildren: () => import('../search/search.module').then(m => m.SearchPageModule)
       },
       {
-        path: 'chatbot', // Route for the Chatbot tab
-        // Points to the module of what was originally Tab3Page
+        path: 'chatbot', 
+        
         loadChildren: () => import('../chatbot/chatbot.module').then(m => m.ChatbotPageModule)
       },
       {
-        path: 'profile', // Route for the Profile tab
-        // Points to the module of the ProfilePage we generated
+        path: 'profile', 
+        
         loadChildren: () => import('../profile/profile.module').then(m => m.ProfilePageModule)
       },
       {
         path: '', // Default child route within this tabs module
-        redirectTo: 'scan', // Default to the 'scan' tab
+        redirectTo: 'scan', 
         pathMatch: 'full'
       },
       {
-        path: 'product-detail/:id', // :id will be the scanned data or product ID
+        path: 'product-detail/:id', 
         loadChildren: () => import('../product-detail/product-detail.module').then(m => m.ProductDetailPageModule)
       }
     ]
@@ -42,6 +42,6 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule] // Make sure RouterModule is exported
+  exports: [RouterModule] 
 })
 export class TabsPageRoutingModule {} 

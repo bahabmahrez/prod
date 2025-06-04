@@ -9,12 +9,12 @@ import { AuthService } from '../../../core/services/auth.service';
   selector: 'app-request-password-reset',
   templateUrl: './request-password-reset.page.html',
   styleUrls: ['./request-password-reset.page.scss'],
-  standalone: false // If using standalone components, set to true and adjust imports accordingly
+  standalone: false 
 })
 export class RequestPasswordResetPage implements OnInit {
   requestResetForm!: FormGroup;
   isLoading = false;
-  submitted = false; // To control when to show validation errors
+  submitted = false; 
 
   constructor(
     private fb: FormBuilder,
@@ -51,11 +51,11 @@ export class RequestPasswordResetPage implements OnInit {
       }))
       .subscribe({
         next: async (response) => {
-          await this.presentToast(response.message, 'success', 5000); // Show for longer
+          await this.presentToast(response.message, 'success', 5000); 
           this.requestResetForm.reset();
           this.submitted = false;
-          // Optionally navigate back or to login
-          // this.navCtrl.back(); or this.router.navigate(['/login']);
+          
+          
         },
         error: async (err) => {
           const errorMessage = err.error?.message || 'An unexpected error occurred.';

@@ -13,9 +13,9 @@ export class ApiService {
   constructor(private http: HttpClient) {}
 
   private formatErrors(error: any) {
-    // You can customize error handling here
-    // console.error('ApiService Error:', error);
-    return throwError(() => error); // Pass the error along
+    
+    
+    return throwError(() => error); 
   }
 
   get<T>(path: string, params: HttpParams = new HttpParams()): Observable<T> {
@@ -36,13 +36,13 @@ export class ApiService {
     if (options?.observe) {
      requestOptions.observe = options.observe;
     }
-    if (options?.headers) { // Allow overriding headers completely if provided
+    if (options?.headers) { 
       requestOptions.headers = options.headers;
     }
 
     return this.http.post<T>(
       `${this.apiUrl}${path}`,
-      // If custom headers are passed (e.g. for FormData), don't stringify
+      
       (options?.headers && options.headers.get('Content-Type') !== 'application/json') ? body : JSON.stringify(body),
       requestOptions
     ).pipe(catchError(this.formatErrors));

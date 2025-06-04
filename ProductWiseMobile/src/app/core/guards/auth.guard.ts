@@ -5,7 +5,7 @@ import { map, take } from 'rxjs/operators';
 import { AuthService } from '../services/auth.service';
 
 @Injectable({
-  providedIn: 'root' // Or provide it in AppModule/CoreModule
+  providedIn: 'root' 
 })
 export class AuthGuard implements CanActivate {
   constructor(private authService: AuthService, private router: Router) {}
@@ -20,8 +20,8 @@ export class AuthGuard implements CanActivate {
         if (isAuthenticated) {
           return true;
         } else {
-          // console.log('AuthGuard: Not authenticated, redirecting to login');
-          return this.router.createUrlTree(['/login']); // Or your designated login route
+          
+          return this.router.createUrlTree(['/login']); 
         }
       })
     );

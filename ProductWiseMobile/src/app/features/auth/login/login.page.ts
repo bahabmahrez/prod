@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { NavController, AlertController, ToastController, LoadingController } from '@ionic/angular'; // Added LoadingController
+import { NavController, AlertController, ToastController, LoadingController } from '@ionic/angular'; 
 import { AuthService } from '../../../core/services/auth.service';
 import { User } from '../../../core/models/user.model';
 
@@ -8,7 +8,7 @@ import { User } from '../../../core/models/user.model';
   selector: 'app-login',
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
-  standalone: false // This is needed if you are using standalone components in Angular
+  standalone: false 
 })
 export class LoginPage implements OnInit {
   credentials = {
@@ -49,7 +49,7 @@ export class LoginPage implements OnInit {
         if (user.role === 'admin' || user.role === 'manufacturer') {
           await loading.dismiss();
           this.isLoading = false;
-          this.authService.logout(false); // Log them out of mobile session without redirect
+          this.authService.logout(false); 
           await this.presentRoleNotSupportedAlert();
           this.credentials.password = ''; // Clear password field
           return;
@@ -59,7 +59,7 @@ export class LoginPage implements OnInit {
         this.isLoading = false;
         this.router.navigateByUrl('/tabs', { replaceUrl: true });
       } else {
-        // Should not happen if API call is successful and returns user
+        
         await loading.dismiss();
         this.isLoading = false;
         this.errorMessage = 'Login failed: No user data returned.';

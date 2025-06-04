@@ -1,5 +1,5 @@
-// src/app/core/models/review.model.ts
-import { Product } from './product.model'; // Assuming Product is defined in product.model.ts
+
+import { Product } from './product.model'; 
 
 export interface ReviewerInfo {
   _id: string;
@@ -10,7 +10,7 @@ export interface ReviewerInfo {
 
 export interface Review {
   _id: string;
-  // Make product flexible here: it can be just an ID or a populated Product object
+  
   product: Product | string;
   user: ReviewerInfo | string;
   rating: number;

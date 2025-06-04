@@ -1,17 +1,17 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Router } from '@angular/router'; // Import Router
+import { Router } from '@angular/router'; 
 import { AuthService } from '../../core/services/auth.service';
 import { User } from '../../core/models/user.model';
 import { Subscription } from 'rxjs';
-import { ApiService } from '../../core/services/api.service'; // Import ApiService
-import { FormBuilder, FormGroup, Validators } from '@angular/forms'; // Import FormBuilder, FormGroup, Validators
+import { ApiService } from '../../core/services/api.service'; 
+import { FormBuilder, FormGroup, Validators } from '@angular/forms'; 
 import { ToastController, LoadingController, AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
-  standalone: false, // Assuming this is correct for your NgModule setup
+  standalone: false, 
 })
 export class ProfilePage implements OnInit, OnDestroy {
   currentUser: User | null = null;
@@ -23,9 +23,9 @@ export class ProfilePage implements OnInit, OnDestroy {
 
   constructor(
     private authService: AuthService,
-    private apiService: ApiService, // Inject ApiService
-    private fb: FormBuilder,        // Inject FormBuilder
-    private router: Router,         // Inject Router
+    private apiService: ApiService, 
+    private fb: FormBuilder,        
+    private router: Router,         
     private toastCtrl: ToastController,
     private loadingCtrl: LoadingController,
     private alertCtrl: AlertController
@@ -45,21 +45,21 @@ export class ProfilePage implements OnInit, OnDestroy {
       firstName: [user.firstName, Validators.required],
       lastName: [user.lastName, Validators.required],
       email: [user.email, [Validators.required, Validators.email]],
-      // username: [{ value: user.username, disabled: true }] // Username usually not editable
+      
     });
   }
 
   toggleEditMode() {
     this.editMode = !this.editMode;
     if (this.editMode && this.currentUser) {
-      // Reset form with current user data when entering edit mode
+      
       this.profileForm.patchValue({
         firstName: this.currentUser.firstName,
         lastName: this.currentUser.lastName,
         email: this.currentUser.email,
       });
     } else if (!this.editMode && this.currentUser) {
-      // If cancelling edit, reset form to original current user data
+      
       this.initializeForm(this.currentUser);
     }
   }
@@ -74,15 +74,15 @@ export class ProfilePage implements OnInit, OnDestroy {
     const loading = await this.loadingCtrl.create({ message: 'Updating profile...' });
     await loading.present();
 
-    const updatedData = this.profileForm.value; // Only includes enabled controls
+    const updatedData = this.profileForm.value; 
 
-    // We assume your backend /api/users/me only accepts fields it can update
-    // (e.g., firstName, lastName, email)
+    
+    
     this.apiService.put<User>('/users/me', updatedData).subscribe({
       next: async (updatedUser) => {
-        this.authService.updateCurrentUser(updatedUser); // Update user in AuthService
-        this.currentUser = updatedUser; // Update local current user
-        this.editMode = false; // Exit edit mode
+        this.authService.updateCurrentUser(updatedUser); 
+        this.currentUser = updatedUser; 
+        this.editMode = false; 
         this.isLoading = false;
         await loading.dismiss();
         this.presentToast('Profile updated successfully!', 'success');
@@ -97,7 +97,7 @@ export class ProfilePage implements OnInit, OnDestroy {
   }
 
   navigateToMyReviews() {
-    this.router.navigate(['/tabs/profile/my-reviews']); // Adjust path if needed
+    this.router.navigate(['/tabs/profile/my-reviews']); 
   }
 
   async presentToast(message: string, color: string = 'medium', duration: number = 3000) {

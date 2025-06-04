@@ -1,6 +1,6 @@
-import { Component, NgZone, OnDestroy, ViewChild } from '@angular/core'; // Added ViewChild
+import { Component, NgZone, OnDestroy, ViewChild } from '@angular/core'; 
 import { Router } from '@angular/router';
-import { AlertController, Platform, ToastController, IonContent } from '@ionic/angular'; // Added IonContent
+import { AlertController, Platform, ToastController, IonContent } from '@ionic/angular'; 
 import { BarcodeScanner, SupportedFormat, ScanResult } from '@capacitor-community/barcode-scanner';
 
 @Component({
@@ -10,7 +10,7 @@ import { BarcodeScanner, SupportedFormat, ScanResult } from '@capacitor-communit
   standalone: false
 })
 export class ScanPage implements OnDestroy {
-  @ViewChild(IonContent, { static: false }) content: IonContent | undefined; // For potential scroll reset
+  @ViewChild(IonContent, { static: false }) content: IonContent | undefined; 
 
   scanResult: string | null = null;
   scanError: string | null = null;
@@ -25,37 +25,31 @@ export class ScanPage implements OnDestroy {
     private ngZone: NgZone
   ) {}
 
-  /**
-   * Ionic lifecycle hook. Fired when the component routing to is about to animate into view.
-   * This is the ideal place to reset the page state.
-   */
+  
   ionViewWillEnter() {
     console.log('ScanPage: ionViewWillEnter - Resetting state.');
     this.resetToInitialState();
   }
 
-  /**
-   * Resets the scan page to its initial state.
-   * Clears previous scan results/errors and ensures the scanner is stopped.
-   */
+  
   private resetToInitialState() {
     this.scanResult = null;
     this.scanError = null;
-    this.isScanningProcess = false; // Allow a new scan to be initiated
+    this.isScanningProcess = false; 
 
-    // Important: Ensure the scanner is stopped and UI is cleaned up
-    // if the user navigated away while it was active.
-    // The stopScan() method already handles isScannerActive and UI cleanup.
-    this.stopScan(); // This will set isScannerActive to false internally
+    
+    
+    
+    this.stopScan(); 
 
-    // Reset scroll position if there's scrollable content
+    
     if (this.content) {
       this.content.scrollToTop(0);
     }
   }
 
   ngOnDestroy() {
-    // Ensure scanner is stopped when component is truly destroyed
+    
     this.stopScan();
   }
 
@@ -78,7 +72,7 @@ export class ScanPage implements OnDestroy {
 
     } catch (e: any) {
       console.error('Permission check error', e);
-      this.ngZone.run(() => { // Ensure UI updates if error occurs in async outside Angular zone
+      this.ngZone.run(() => { 
         this.scanError = e.message || 'Error checking permissions.';
       });
       return false;
@@ -111,13 +105,13 @@ export class ScanPage implements OnDestroy {
   }
 
   async startScan() {
-    if (this.isScanningProcess) { // Simplified check: if a scan attempt is ongoing
+    if (this.isScanningProcess) { 
       this.presentToast('Scan process already initiated.', 'warning');
       return;
     }
 
     this.isScanningProcess = true;
-    this.ngZone.run(() => { // Ensure initial state updates are within Angular zone
+    this.ngZone.run(() => { 
         this.scanResult = null;
         this.scanError = null;
     });
@@ -125,14 +119,14 @@ export class ScanPage implements OnDestroy {
 
     const hasPermission = await this.checkPermission();
     if (!hasPermission) {
-      this.isScanningProcess = false; // Reset flag if permission denied
+      this.isScanningProcess = false; 
       return;
     }
 
     try {
       await BarcodeScanner.hideBackground();
       document.body.classList.add('scanner-active');
-      this.isScannerActive = true; // Mark scanner as visually active
+      this.isScannerActive = true; 
 
       const result: ScanResult = await BarcodeScanner.startScan({
           targetedFormats: [SupportedFormat.QR_CODE]
@@ -144,7 +138,7 @@ export class ScanPage implements OnDestroy {
           this.presentToast(`Scanned: ${result.content}`, 'success');
           this.router.navigate(['/tabs/product-detail', result.content], { queryParams: { qr: 'true' } });
         } else {
-          // This might not be strictly necessary if startScan only resolves on success
+          
           this.scanError = 'No data found in QR code.';
         }
       });
@@ -160,17 +154,17 @@ export class ScanPage implements OnDestroy {
         }
       });
     } finally {
-      // Ensure scanner is stopped and UI cleaned up regardless of outcome
-      this.stopScan(); // This will also set isScannerActive = false
-      this.isScanningProcess = false; // Reset process flag
+      
+      this.stopScan(); 
+      this.isScanningProcess = false; 
     }
   }
 
   async stopScan() {
     if (!this.isScannerActive && !document.body.classList.contains('scanner-active')) {
-      // If scanner is already considered stopped and UI is clean, do nothing further.
-      // This prevents unnecessary calls if stopScan is triggered multiple times.
-      // However, always ensure isScannerActive is false.
+      
+      
+      
       this.isScannerActive = false;
       return;
     }
@@ -178,10 +172,10 @@ export class ScanPage implements OnDestroy {
       await BarcodeScanner.showBackground();
       await BarcodeScanner.stopScan();
     } catch (e) {
-      // Log error or handle silently if needed
+      
       console.warn('Error during stopScan, perhaps scanner wasn\'t running:', e);
     } finally {
-      // Always ensure the UI and state are reset
+      
       document.body.classList.remove('scanner-active');
       this.isScannerActive = false;
     }

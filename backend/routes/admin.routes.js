@@ -1,23 +1,23 @@
-// routes/admin.routes.js
+
 const express = require('express');
 const {
     getAllManufacturersAdmin,
     getManufacturerByIdAdmin,
     updateManufacturerAdmin,
-    getAllUsersAdmin,          // <--- IMPORT
-    getUserByIdAdmin,          // <--- IMPORT
-    updateUserAdmin,           // <--- IMPORT
-    deleteUserAdmin,           // <--- IMPORT
-    getAdminNotifications,          // <--- IMPORT
-    updateNotificationStatus,       // <--- IMPORT
-    markAllNotificationsAsRead, 
+    getAllUsersAdmin,
+    getUserByIdAdmin,
+    updateUserAdmin,
+    deleteUserAdmin,
+    getAdminNotifications,
+    updateNotificationStatus,
+    markAllNotificationsAsRead,
     getAdminDashboardStats,
 } = require('../controllers/admin.controller');
 const { protect, authorize } = require('../middleware/auth.middleware');
 
 const router = express.Router();
 
-// --- Admin routes for Manufacturer Management ---
+
 router.route('/manufacturers')
     .get(protect, authorize('admin'), getAllManufacturersAdmin);
 
@@ -25,23 +25,23 @@ router.route('/manufacturers/:id')
     .get(protect, authorize('admin'), getManufacturerByIdAdmin)
     .put(protect, authorize('admin'), updateManufacturerAdmin);
 
-// --- Admin routes for User Management ---
+
 router.route('/users')
-    .get(protect, authorize('admin'), getAllUsersAdmin); // List all users
+    .get(protect, authorize('admin'), getAllUsersAdmin);
 
 router.route('/users/:id')
-    .get(protect, authorize('admin'), getUserByIdAdmin)   // Get specific user
-    .put(protect, authorize('admin'), updateUserAdmin)    // Update user (role, isActive)
-    .delete(protect, authorize('admin'), deleteUserAdmin); // Soft delete user
+    .get(protect, authorize('admin'), getUserByIdAdmin)
+    .put(protect, authorize('admin'), updateUserAdmin)
+    .delete(protect, authorize('admin'), deleteUserAdmin);
 
 router.route('/notifications')
     .get(protect, authorize('admin'), getAdminNotifications);
 
-router.route('/notifications/mark-all-read') // Specific route before dynamic :id
+router.route('/notifications/mark-all-read')
     .put(protect, authorize('admin'), markAllNotificationsAsRead);
 
-router.route('/notifications/:id') // This is for a single notification
-    .put(protect, authorize('admin'), updateNotificationStatus); // Mark as read/unread
+router.route('/notifications/:id')
+    .put(protect, authorize('admin'), updateNotificationStatus);
 router.route('/dashboard-stats')
     .get(protect, authorize('admin'), getAdminDashboardStats);
 

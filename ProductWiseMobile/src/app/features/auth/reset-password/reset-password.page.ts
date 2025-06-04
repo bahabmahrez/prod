@@ -5,7 +5,7 @@ import { ToastController, LoadingController, AlertController, NavController } fr
 import { finalize, take } from 'rxjs/operators';
 import { AuthService } from '../../../core/services/auth.service';
 
-// Custom validator (can be moved to a shared utils file)
+
 export function passwordMatchValidator(controlName: string, matchingControlName: string) {
   return (formGroup: AbstractControl): ValidationErrors | null => {
     const control = formGroup.get(controlName);
@@ -26,14 +26,14 @@ export function passwordMatchValidator(controlName: string, matchingControlName:
   selector: 'app-reset-password',
   templateUrl: './reset-password.page.html',
   styleUrls: ['./reset-password.page.scss'],
-  standalone: false // If using standalone components, set to true and adjust imports accordingly
+  standalone: false 
 })
 export class ResetPasswordPage implements OnInit {
   resetPasswordForm!: FormGroup;
   isLoading = false;
   submitted = false;
   token: string | null = null;
-  tokenIsValid = true; // Initially assume valid
+  tokenIsValid = true; 
 
   constructor(
     private fb: FormBuilder,
@@ -92,7 +92,7 @@ export class ResetPasswordPage implements OnInit {
           this.router.navigate(['/login'], { replaceUrl: true });
         },
         error: async (err) => {
-          this.tokenIsValid = false; // Assume token is bad on any error from this endpoint
+          this.tokenIsValid = false; 
           const errorMessage = err.error?.message || 'Failed to reset password. The token might be invalid or expired.';
           await this.presentToast(errorMessage, 'danger');
         }

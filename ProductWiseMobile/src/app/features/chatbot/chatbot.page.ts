@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild, ElementRef, AfterViewChecked } from '@angular/core';
 import { IonContent, LoadingController, ToastController } from '@ionic/angular';
 import { ApiService } from '../../core/services/api.service';
-// Optional: Import AuthService if you need user context for the chatbot
-// import { AuthService } from '../../../core/services/auth.service';
+
+
 
 interface ChatMessage {
   sender: 'user' | 'bot';
@@ -14,10 +14,10 @@ interface ChatMessage {
   selector: 'app-chatbot',
   templateUrl: './chatbot.page.html',
   styleUrls: ['./chatbot.page.scss'],
-  standalone: false // This should be false if this page is part of a module
+  standalone: false 
 })
 export class ChatbotPage implements OnInit, AfterViewChecked {
-  @ViewChild('chatContent', { static: false }) chatContent!: IonContent; // For scrolling
+  @ViewChild('chatContent', { static: false }) chatContent!: IonContent; 
 
   messages: ChatMessage[] = [];
   newMessage: string = '';
@@ -91,7 +91,7 @@ export class ChatbotPage implements OnInit, AfterViewChecked {
           console.error('Chatbot error:', err);
           this.addBotMessage("Sorry, I encountered an error. Please try again.");
           this.isSending = false;
-          // await loading.dismiss();
+          
           this.presentToast('Could not connect to chatbot.', 'danger');
         }
       });

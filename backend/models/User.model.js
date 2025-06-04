@@ -1,4 +1,4 @@
-// models/User.model.js
+
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
@@ -14,7 +14,7 @@ const userSchema = new mongoose.Schema(
             required: [true, 'Please provide your last name'],
             trim: true,
         },
-        username: { // For display or alternative login, if desired
+        username: {
             type: String,
             required: [true, 'Please provide a username'],
             unique: true,
@@ -68,20 +68,20 @@ userSchema.methods.matchPassword = async function (enteredPassword) {
     return await bcrypt.compare(enteredPassword, this.password);
 };
 userSchema.methods.getResetPasswordToken = function () {
-    // Generate token
+
     const nodeCrypto = require('crypto');
     const resetToken = nodeCrypto.randomBytes(20).toString('hex');
 
-    // Hash token and set to passwordResetToken field
+
     this.passwordResetToken = nodeCrypto
         .createHash('sha256')
         .update(resetToken)
         .digest('hex');
 
-    // Set expire time (e.g., 10 minutes)
-    this.passwordResetExpires = Date.now() + 10 * 60 * 1000; // 10 minutes from now
 
-    return resetToken; // Return the unhashed token to be sent via email
+    this.passwordResetExpires = Date.now() + 10 * 60 * 1000;
+
+    return resetToken;
 };
 
 const User = mongoose.model('User', userSchema);

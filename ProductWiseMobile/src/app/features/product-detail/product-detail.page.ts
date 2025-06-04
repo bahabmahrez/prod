@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
-import { ApiService } from '../../core/services/api.service'; // Corrected path
-import { Product, Category, ManufacturerInfo } from '../../core/models/product.model'; // Assuming Category and ManufacturerInfo are exported from product.model or their own files and re-exported
-import { Review, ReviewerInfo } from '../../core/models/review.model'; // Assuming User is also handled or part of ReviewerInfo
+import { ApiService } from '../../core/services/api.service'; 
+import { Product, Category, ManufacturerInfo } from '../../core/models/product.model'; 
+import { Review, ReviewerInfo } from '../../core/models/review.model'; 
 import { User } from 'src/app/core/models/user.model';
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/core/services/auth.service';
@@ -13,19 +13,19 @@ import { Browser } from '@capacitor/browser';
   selector: 'app-product-detail',
   templateUrl: './product-detail.page.html',
   styleUrls: ['./product-detail.page.scss'],
-  standalone: false, // This should NOT be here if the CLI generated it for an NgModule page without --standalone
-  // If ionic generate page created it with standalone: true, and you removed it, that's fine.
-  // If you manually added standalone: false, it's not standard for non-standalone components.
-  // The key is that it's DECLARED in product-detail.module.ts
+  standalone: false, 
+  
+  
+  
 })
-export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDestroy
-  // ... (existing properties: productIdOrQrData, product, reviews, etc.)
+export class ProductDetailPage implements OnInit, OnDestroy { 
+  
   productIdOrQrData: string | null = null;
   product: Product | null = null;
   reviews: Review[] = [];
   isLoading = false;
-  isLoadingReviews = false; // Separate loading for reviews
-  isLoadingSubmission = false; // For review submission
+  isLoadingReviews = false; 
+  isLoadingSubmission = false; 
   errorMessage: string | null = null;
   isQrScan = false;
 
@@ -34,7 +34,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
   canSubmitReview = false;
   userHasReviewed = false;
 
-  // For review submission form (if inline)
+  
   newReview = {
     rating: 0,
     comment: ''
@@ -69,24 +69,24 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
     }
   }
 
-  ngOnDestroy() { // Unsubscribe
+  ngOnDestroy() { 
     if (this.authSubscription) {
       this.authSubscription.unsubscribe();
     }
   }
 
-  async loadProductDetails(refresher?: any) { // Add refresher optional param
+  async loadProductDetails(refresher?: any) { 
     this.isLoading = true;
     this.errorMessage = null;
-    if (!refresher) { // Only show full page loader if not a refresher
+    if (!refresher) { 
       const loading = await this.loadingCtrl.create({ message: 'Loading product...' });
       await loading.present();
-      // Use a timeout for the loading dismissal in case of error or quick response
-      setTimeout(() => loading.dismiss(), 5000); // Auto dismiss after 5s if something hangs
+      
+      setTimeout(() => loading.dismiss(), 5000); 
     }
 
 
-    const endpoint = this.isQrScan && !this.product?._id // Only use QR endpoint if no product ID yet
+    const endpoint = this.isQrScan && !this.product?._id 
       ? `/products/qr/${this.productIdOrQrData}`
       : `/products/${this.product?._id || this.productIdOrQrData}`;
 
@@ -98,7 +98,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
           this.checkIfUserCanReview();
         }
         this.isLoading = false;
-        if (!refresher) await this.loadingCtrl.dismiss().catch(() => { }); // Dismiss if active
+        if (!refresher) await this.loadingCtrl.dismiss().catch(() => { }); 
         if (refresher) refresher.target.complete();
       },
       error: async (err) => {
@@ -116,7 +116,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
   this.isLoadingReviews = true;
   this.apiService.get<{ reviews: Review[], count: number }>(`/products/${productId}/reviews`).subscribe({
     next: (data) => {
-      console.log('Received reviews data:', JSON.stringify(data.reviews, null, 2)); // <<< ADD THIS LOG
+      console.log('Received reviews data:', JSON.stringify(data.reviews, null, 2)); 
       this.reviews = data.reviews;
       this.checkIfUserCanReview();
       this.isLoadingReviews = false;
@@ -137,7 +137,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
     if (typeof review.user === 'string') {
       return review.user === this.currentUser._id;
     }
-    // If review.user is an object (ReviewerInfo)
+    
     return review.user._id === this.currentUser._id;
   }
   async editReview(reviewToEdit: Review) {
@@ -155,7 +155,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
           min: 1,
           max: 5,
           placeholder: 'Rating (1-5)',
-          value: reviewToEdit.rating, // Pre-fill current rating
+          value: reviewToEdit.rating, 
           attributes: { required: true, min: 1, max: 5 }
         },
         {
@@ -173,12 +173,12 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
             if (data.rating >= 1 && data.rating <= 5) {
               const loading = await this.loadingCtrl.create({ message: 'Updating review...' });
               await loading.present();
-              this.apiService.put<Review>(`/reviews/${reviewToEdit._id}`, { rating: Number(data.rating), comment: data.comment }) // <<< Add <Review> here
+              this.apiService.put<Review>(`/reviews/${reviewToEdit._id}`, { rating: Number(data.rating), comment: data.comment }) 
                 .subscribe({
-                  next: async (updatedReview: Review) => { // Now updatedReview will be correctly typed as Review
+                  next: async (updatedReview: Review) => { 
                     const index = this.reviews.findIndex(r => r._id === updatedReview._id);
                     if (index > -1) {
-                      // Preserve the original populated user object if the backend doesn't return it fully populated on update
+                      
                       const originalUser = this.reviews[index].user;
                       this.reviews[index] = { ...updatedReview, user: originalUser };
                     }
@@ -193,7 +193,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
                 });
             } else {
               this.presentToast('Please provide a valid rating (1-5).', 'danger');
-              return false; // Prevent alert from dismissing
+              return false; 
             }
             return true;
           }
@@ -211,7 +211,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
         { text: 'Cancel', role: 'cancel' },
         {
           text: 'Delete',
-          cssClass: 'danger-button', // You can style this
+          cssClass: 'danger-button', 
           handler: async () => {
             const loading = await this.loadingCtrl.create({ message: 'Deleting review...' });
             await loading.present();
@@ -219,7 +219,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
               next: async () => {
                 this.reviews = this.reviews.filter(r => r._id !== reviewId);
                 this.presentToast('Review deleted successfully!', 'success');
-                this.checkIfUserCanReview(); // Re-check if user can submit a new one
+                this.checkIfUserCanReview(); 
                 await loading.dismiss();
               },
               error: async (err) => {
@@ -237,13 +237,13 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
   checkIfUserCanReview() {
     if (this.currentUser && this.product) {
       this.canSubmitReview = this.currentUser.role === 'consumer';
-      // Check if current user has already reviewed this product
+      
       this.userHasReviewed = this.reviews.some(review =>
         (typeof review.user === 'string' && review.user === this.currentUser?._id) ||
         (typeof review.user === 'object' && review.user !== null && '_id' in review.user && review.user._id === this.currentUser?._id)
       );
       if (this.userHasReviewed) {
-        this.canSubmitReview = false; // Can't submit if already reviewed
+        this.canSubmitReview = false; 
       }
     } else {
       this.canSubmitReview = false;
@@ -255,7 +255,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
       this.presentToast('No URL provided for this document/link.', 'warning');
       return;
     }
-    // Basic check for http/https protocol
+    
     if (!url.startsWith('http://') && !url.startsWith('https://')) {
        this.presentToast('Invalid URL format. Must start with http:// or https://', 'danger');
        console.warn('Attempted to open invalid URL:', url);
@@ -267,13 +267,13 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
     } catch (error) {
       console.error('Error opening URL with Capacitor Browser:', error);
       this.presentToast('Could not open the link.', 'danger');
-      // Fallback for web if needed, though Browser plugin works on web too
-      // window.open(url, '_blank');
+      
+      
     }
   }
   async presentReviewForm() {
-    // For now, let's use a simple Alert with inputs for rating and comment
-    // Later, we can replace this with a dedicated modal component
+    
+    
     const alert = await this.alertCtrl.create({
       header: 'Write a Review',
       inputs: [
@@ -304,7 +304,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
               this.submitReview(Number(data.rating), data.comment);
             } else {
               this.presentToast('Please provide a valid rating (1-5).', 'danger');
-              return false; // Prevent alert from dismissing
+              return false; 
             }
             return true;
           }
@@ -324,31 +324,31 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
     const loading = await this.loadingCtrl.create({ message: 'Submitting review...' });
     await loading.present();
 
-    const reviewData = { rating, comment }; // The user ID is typically added by the backend from the auth token
+    const reviewData = { rating, comment }; 
 
-    // Ensure the POST request expects a Review object in response
+    
     this.apiService.post<Review>(`/products/${this.product._id}/reviews`, reviewData).subscribe({
-      next: async (newReviewFromBackend: Review) => { // This is what the backend returns
+      next: async (newReviewFromBackend: Review) => { 
         this.presentToast('Review submitted successfully!', 'success');
 
-        // Create a new review object for UI display, ensuring the user field is populated
-        // with the current user's details.
+        
+        
         const reviewForDisplay: Review = {
-          ...newReviewFromBackend, // Spread all properties from the backend response (like _id, rating, comment, createdAt)
-          user: { // Explicitly set the user object with details from the logged-in user
+          ...newReviewFromBackend, 
+          user: { 
             _id: this.currentUser!._id,
-            username: this.currentUser!.username, // Make sure 'username' is available on your User model
-            firstName: this.currentUser!.firstName, // Ensure these are on your User model
-            lastName: this.currentUser!.lastName,   // Ensure these are on your User model
-            // Map any other fields that your ReviewerInfo and getReviewerDisplayName might use
+            username: this.currentUser!.username, 
+            firstName: this.currentUser!.firstName, 
+            lastName: this.currentUser!.lastName,   
+            
           }
         };
         console.log('Review from backend:', JSON.stringify(newReviewFromBackend, null, 2));
         console.log('Review for display (optimistic update):', JSON.stringify(reviewForDisplay, null, 2));
 
 
-        this.reviews.unshift(reviewForDisplay); // Add the correctly structured review to the top
-        this.checkIfUserCanReview(); // Update review status
+        this.reviews.unshift(reviewForDisplay); 
+        this.checkIfUserCanReview(); 
         this.isLoadingSubmission = false;
         await loading.dismiss();
       },
@@ -364,7 +364,7 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
 
   doRefresh(event: any) {
     if (this.product?._id) {
-      // Pass the event to complete it in loadProductDetails or loadProductReviews
+      
       this.loadProductDetails(event);
     } else if (this.productIdOrQrData) {
       this.loadProductDetails(event);
@@ -394,19 +394,19 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
     return 'assets/placeholder-image.png';
   }
 
-  // --- Helper methods for template ---
+  
   getCategoryName(category: Category | string | undefined | null): string | null {
     if (category && typeof category !== 'string') {
       return category.name;
     }
-    return null; // Or handle string ID if you want to display it
+    return null; 
   }
 
   getManufacturerName(manufacturer: ManufacturerInfo | string | undefined | null): string | null {
     if (manufacturer && typeof manufacturer !== 'string') {
       return manufacturer.companyName;
     }
-    return null; // Or handle string ID
+    return null; 
   }
 
   getReviewerDisplayName(user: ReviewerInfo | string | undefined | null): string {
@@ -421,9 +421,9 @@ export class ProductDetailPage implements OnInit, OnDestroy { // Implement OnDes
       if (reviewer.username) {
         return reviewer.username;
       }
-      return 'Valued Reviewer'; // Fallback if object exists but no name/username
+      return 'Valued Reviewer'; 
     }
-    return 'Anonymous'; // Fallback if user is null, undefined, or just an ID string
+    return 'Anonymous'; 
   }
 
   getReviewerInitials(user: ReviewerInfo | string | undefined | null): string {

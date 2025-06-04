@@ -1,7 +1,7 @@
-// src/app/core/models/product.model.ts
 
-import { Category } from './category.model'; // Assuming this exists and is correct
-import { ManufacturerInfo } from './manufacturer.model'; // Assuming this exists
+
+import { Category } from './category.model'; 
+import { ManufacturerInfo } from './manufacturer.model'; 
 
 export interface ProductImage {
   _id?: string;
@@ -12,7 +12,7 @@ export interface ProductImage {
 export interface ProductComposition {
   _id?: string;
   material: string;
-  percentage: number; // Assuming percentage is always provided from backend if composition exists
+  percentage: number; 
 }
 
 export interface ProductPrice {
@@ -20,13 +20,13 @@ export interface ProductPrice {
   currency?: string;
 }
 
-// --- NEW/UPDATED DPP Interfaces (to match backend and PIM) ---
+
 export interface EnvironmentalCertification {
   _id?: string;
   name: string;
   issuer: string;
   certId?: string;
-  validUntil?: Date | string; // string from backend, can be Date in UI
+  validUntil?: Date | string; 
   linkToCert?: string;
 }
 
@@ -47,31 +47,31 @@ export interface DPPInformation {
   environmentalCertifications?: EnvironmentalCertification[];
   dppComplianceDocumentLink?: string;
 }
-// --- END NEW/UPDATED DPP Interfaces ---
+
 
 export interface Product {
   _id: string;
   name: string;
   description: string;
-  manufacturer: ManufacturerInfo | string; // Keep as is, backend populates if object
-  category: Category | string;         // Keep as is, backend populates if object
+  manufacturer: ManufacturerInfo | string; 
+  category: Category | string;         
   sku?: string;
   images?: ProductImage[];
   qrCodeData?: string;
   origin?: string;
   composition?: ProductComposition[];
-  // certifications?: string[]; // <<--- REMOVE THIS OLD FIELD
+  
   price?: ProductPrice;
-  isActive?: boolean; // Assuming backend provides this
+  isActive?: boolean; 
   averageRating?: number;
   numberOfReviews?: number;
-  createdAt?: string; // Or Date
-  updatedAt?: string; // Or Date
+  createdAt?: string; 
+  updatedAt?: string; 
 
-  // --- ADDED DPP Information ---
+  
   dppInformation?: DPPInformation;
 }
 
-// Re-exports are fine if used
+
 export { Category } from './category.model';
 export { ManufacturerInfo } from './manufacturer.model';

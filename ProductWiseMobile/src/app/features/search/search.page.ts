@@ -1,6 +1,6 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core'; // Added ViewChild
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core'; 
 import { Router } from '@angular/router';
-import { LoadingController, NavController, IonContent } from '@ionic/angular'; // Added IonContent
+import { LoadingController, NavController, IonContent } from '@ionic/angular'; 
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap, catchError, tap } from 'rxjs/operators';
 import { ApiService } from '../../core/services/api.service';
@@ -11,12 +11,12 @@ import { HttpParams } from '@angular/common/http';
   selector: 'app-search',
   templateUrl: './search.page.html',
   styleUrls: ['./search.page.scss'],
-  standalone: false, // This should be false if this page is part of a module (keep as is)
-  // standalone: false // This should be false if this page is part of a module (keep as is)
+  standalone: false, 
+  
 })
 export class SearchPage implements OnInit, OnDestroy {
   @ViewChild(IonContent, { static: false })
-  content!: IonContent; // For scrolling to top
+  content!: IonContent; 
 
   searchTerm: string = '';
   products: Product[] = [];
@@ -64,16 +64,16 @@ export class SearchPage implements OnInit, OnDestroy {
           return []; // Return empty observable if search term is empty
         }
         let params = new HttpParams().set('keyword', term);
-        // params = params.set('page', this.currentPage.toString());
-        // params = params.set('pageSize', this.pageSize.toString());
+        
+        
         return this.apiService.get<{ products: Product[], count: number, pages: number }>('/products', params)
           .pipe(
             catchError(err => {
               console.error('Search error:', err);
               this.isLoading = false;
-              this.products = []; // Clear products on error
-              // Handle error display if needed
-              return []; // Return empty on error
+              this.products = []; 
+              
+              return []; 
             })
           );
       })
@@ -81,8 +81,8 @@ export class SearchPage implements OnInit, OnDestroy {
       this.isLoading = false;
       if (response && response.products) {
         this.products = response.products;
-        // this.totalProducts = response.count;
-        // this.totalPages = response.pages;
+        
+        
       } else if (this.searchTerm && this.searchTerm.trim() !== '') {
         // If response is empty but a search term was provided (e.g. API returned empty array for valid term)
         this.products = [];
@@ -100,9 +100,7 @@ export class SearchPage implements OnInit, OnDestroy {
     this.resetToInitialState();
   }
 
-  /**
-   * Resets the search page to its initial state.
-   */
+  
   private resetToInitialState() {
     this.searchTerm = '';
     this.products = [];
@@ -156,7 +154,7 @@ export class SearchPage implements OnInit, OnDestroy {
     return null;
   }
 
-  // loadMoreData(event: any) { ... } // Keep commented if not used
+  
 
   ngOnDestroy() {
     if (this.searchSubscription) {

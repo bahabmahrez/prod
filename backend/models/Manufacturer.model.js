@@ -1,14 +1,14 @@
-// models/Manufacturer.model.js
+
 const mongoose = require('mongoose');
 
 const manufacturerSchema = new mongoose.Schema(
     {
-        // Link to the User account that owns this manufacturer profile
+
         userAccount: {
             type: mongoose.Schema.Types.ObjectId,
             required: true,
-            ref: 'User', // Reference to the User model
-            unique: true, // Each user can only have one manufacturer profile
+            ref: 'User',
+            unique: true,
         },
         companyName: {
             type: String,
@@ -23,7 +23,7 @@ const manufacturerSchema = new mongoose.Schema(
             postalCode: String,
             country: String,
         },
-        companyEmail: { // Official company contact email
+        companyEmail: {
             type: String,
             trim: true,
             lowercase: true,
@@ -40,21 +40,21 @@ const manufacturerSchema = new mongoose.Schema(
             type: String,
             trim: true,
         },
-        // For verification process
+
         verificationStatus: {
             type: String,
             enum: ['pending', 'approved', 'rejected', 'resubmit_required'],
             default: 'pending',
         },
-        documents: [ // Array to store paths or IDs of uploaded documents
+        documents: [
             {
                 fileName: String,
-                filePath: String, // Could be a URL to S3 or local path
+                filePath: String,
                 uploadedAt: { type: Date, default: Date.now },
-                documentType: String, // e.g., 'business_license', 'tax_id'
+                documentType: String,
             }
         ],
-        adminRemarks: String, // Notes from admin during verification
+        adminRemarks: String,
     },
     {
         timestamps: true,
