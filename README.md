@@ -180,6 +180,29 @@ npm run build
 npm test
 ```
 
+## Jenkins CI
+
+The repository includes a root `Jenkinsfile` for a quick continuous integration check.
+
+The pipeline runs:
+
+1. `npm ci` in `backend`
+2. `npm ci` in `frontend`
+3. `npm run build` in `frontend`
+4. `docker compose config`
+5. `docker compose build`
+
+Jenkins agent requirements:
+
+- Git
+- Node.js 20 and npm
+- Docker with Docker Compose
+- Access to the Docker daemon if the Docker stages are enabled
+
+The pipeline is written to run on either Windows or Linux Jenkins agents. It uses `bat` on Windows and `sh` on Linux.
+
+Backend tests are not enabled yet because the current backend `npm test` script is still a placeholder that exits with an error. Once real tests exist, add a backend test stage after `Backend Install`.
+
 ## Main Workflows
 
 Admin workflow:
