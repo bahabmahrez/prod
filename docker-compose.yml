@@ -1,0 +1,49 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: productwise-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+    container_name: productwise-backend
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "5001:5001"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      MONGODB_URI: mongodb://mongo:27017/PFEproductwiseDB
+      JWT_SECRET: local-dev-change-me
+      FRONTEND_URL_WEB: http://localhost:4200
+      ADMIN_USERNAME: admin
+      ADMIN_EMAIL: admin@productwise.dev
+      ADMIN_PASSWORD: change-me-admin
+      ADMIN_FIRST_NAME: ProductWise
+      ADMIN_LAST_NAME: Admin
+    volumes:
+      - backend-uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: productwise-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  mongo-data:
+  backend-uploads:
